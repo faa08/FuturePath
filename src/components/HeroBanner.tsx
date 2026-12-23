@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import { X, Check, Sparkles } from "lucide-react";
+import { X, Check } from "lucide-react";
 
 type LandmarkId = "discover" | "skills" | "simulate";
 
@@ -20,45 +20,45 @@ const LANDMARKS: Landmark[] = [
   {
     id: "discover",
     step: "01",
-    label: "Discover",
-    title: "Discover yourself through real choices",
+    label: "Kenali Diri",
+    title: "Kenali polamu lewat pilihan nyata",
     summary:
-      "Five adaptive scenarios surface your patterns—with transparent evidence you can question or revise.",
-    ctaLabel: "Try a scenario",
+      "Enam skenario adaptif yang menyesuaikan jawabanmu—lengkap dengan bukti yang bisa kamu koreksi.",
+    ctaLabel: "Coba skenario",
   },
   {
     id: "skills",
     step: "02",
-    label: "Skills",
-    title: "Map skills honestly",
+    label: "Skill",
+    title: "Petakan skill dengan jujur",
     summary:
-      "Separate what you have, what you are building, and what you have not tried yet.",
-    ctaLabel: "Open skill map",
+      "Pisahkan skill yang sudah dikuasai, sedang dibangun, ingin dipelajari, dan yang belum sempat dicoba.",
+    ctaLabel: "Lihat peta skill",
   },
   {
     id: "simulate",
     step: "03",
     label: "What-If",
-    title: "Simulate paths before deciding",
+    title: "Simulasikan jalur sebelum memilih",
     summary:
-      "Compare realistic routes side by side—ramp-up time, trade-offs, and a 7-day experiment.",
-    ctaLabel: "Run simulation",
+      "Bandingkan dua arah karier berdampingan—waktu belajar, tantangan, dan eksperimen 7 hari.",
+    ctaLabel: "Jalankan simulasi",
   },
 ];
 
-type SkillStatus = "Have" | "Building" | "Want to learn" | "Unexplored";
+type SkillStatus = "Sudah bisa" | "Dibangun" | "Ingin belajar" | "Belum dicoba";
 const SKILL_ORDER: SkillStatus[] = [
-  "Have",
-  "Building",
-  "Want to learn",
-  "Unexplored",
+  "Sudah bisa",
+  "Dibangun",
+  "Ingin belajar",
+  "Belum dicoba",
 ];
 
 const INITIAL_SKILLS: { name: string; status: SkillStatus }[] = [
-  { name: "Visual thinking", status: "Have" },
-  { name: "Python & logic", status: "Building" },
-  { name: "Public speaking", status: "Want to learn" },
-  { name: "User research", status: "Unexplored" },
+  { name: "Visual thinking", status: "Sudah bisa" },
+  { name: "Python & logika", status: "Dibangun" },
+  { name: "Public speaking", status: "Ingin belajar" },
+  { name: "Riset pengguna", status: "Belum dicoba" },
 ];
 
 function InteractiveSnippet({
@@ -82,7 +82,7 @@ function InteractiveSnippet({
     return (
       <div className="mt-3 space-y-2">
         <p className="text-[11px] text-fp-ivory/75">
-          Event sign-ups are low. Your first move?
+          Pendaftar acara sekolah sepi. Langkah pertamamu?
         </p>
         <div className="grid grid-cols-2 gap-1.5">
           <button
@@ -94,7 +94,7 @@ function InteractiveSnippet({
                 : "border-fp-ivory/15 bg-fp-emerald-deep/60 text-fp-ivory/70 hover:border-fp-ivory/35"
             }`}
           >
-            Ask 5 friends why
+            Tanya 5 teman alasannya
           </button>
           <button
             type="button"
@@ -105,15 +105,15 @@ function InteractiveSnippet({
                 : "border-fp-ivory/15 bg-fp-emerald-deep/60 text-fp-ivory/70 hover:border-fp-ivory/35"
             }`}
           >
-            Redesign the flow
+            Rancang ulang alur daftar
           </button>
         </div>
-        <p className="flex items-start gap-1.5 text-[11px] leading-relaxed text-fp-ivory/80">
-          <Sparkles className="mt-0.5 h-3 w-3 shrink-0 text-fp-gold" />
+        <p className="text-[11px] leading-relaxed text-fp-ivory/80">
+          <span className="font-medium text-fp-gold">● </span>
           <span>
             {scenarioChoice === "interview"
-              ? "Signal: root-cause framing (research & strategy). Editable."
-              : "Signal: visual iteration (design & product). Editable."}
+              ? "Sinyal: mencari akar masalah (riset & strategi). Bisa dikoreksi."
+              : "Sinyal: iterasi visual & cepat (desain & produk). Bisa dikoreksi."}
           </span>
         </p>
       </div>
@@ -123,7 +123,7 @@ function InteractiveSnippet({
   if (activeId === "skills") {
     return (
       <div className="mt-3">
-        <p className="text-[11px] text-fp-ivory/70">Tap any skill to update stage:</p>
+        <p className="text-[11px] text-fp-ivory/70">Ketuk skill untuk ubah tahap:</p>
         <div className="mt-2 flex flex-wrap gap-1.5">
           {skills.map((skill, idx) => (
             <button
@@ -131,14 +131,14 @@ function InteractiveSnippet({
               type="button"
               onClick={() => onCycleSkill(idx)}
               className={`inline-flex items-center gap-1 border px-2 py-1 text-[11px] transition-colors cursor-pointer ${
-                skill.status === "Have"
+                skill.status === "Sudah bisa"
                   ? "border-fp-gold bg-fp-gold/20 text-fp-ivory"
-                  : skill.status === "Building"
+                  : skill.status === "Dibangun"
                     ? "border-fp-sky/60 bg-fp-sky/10 text-fp-ivory"
                     : "border-fp-ivory/20 bg-fp-emerald-deep/60 text-fp-ivory/75"
               }`}
             >
-              {skill.status === "Have" && <Check className="h-2.5 w-2.5 text-fp-gold" />}
+              {skill.status === "Sudah bisa" && <Check className="h-2.5 w-2.5 text-fp-gold" />}
               <span>{skill.name}</span>
               <span className="text-[10px] text-fp-ivory/55">({skill.status})</span>
             </button>
@@ -171,13 +171,13 @@ function InteractiveSnippet({
               : "border-fp-ivory/15 text-fp-ivory/65"
           }`}
         >
-          What if: Design
+          What if: Desain
         </button>
       </div>
       <p className="text-[11px] leading-relaxed text-fp-ivory/80">
         {simPath === "software"
-          ? "12–18 mo ramp-up · High leverage, requires debugging patience · Try: build a 1-page school tool."
-          : "6–12 mo portfolio · Blends empathy & craft, heavy critique · Try: redesign 1 confusing app screen."}
+          ? "12–18 bln belajar · Permintaan tinggi, butuh sabar saat debugging · Coba: buat alat mini 1 halaman untuk sekolah."
+          : "6–12 bln portofolio · Gabungan empati & visual, butuh tahan kritik · Coba: redesain 1 layar aplikasi yang membingungkan."}
       </p>
     </div>
   );
@@ -295,18 +295,11 @@ export default function HeroBanner() {
         {menuOpen && (
           <div className="absolute inset-x-0 top-16 z-40 border-y border-fp-ivory/15 bg-fp-emerald/95 px-6 py-5 backdrop-blur-md">
             <div className="flex flex-col gap-3.5 text-sm text-fp-ivory/90">
-              <Link href="/discover" onClick={() => setMenuOpen(false)}>
-                Discover Yourself
+              <Link href="/auth" onClick={() => setMenuOpen(false)}>
+                Masuk / Daftar
               </Link>
               <Link href="/demo" onClick={() => setMenuOpen(false)}>
-                Try Live Demo
-              </Link>
-              <Link
-                href="/auth"
-                onClick={() => setMenuOpen(false)}
-                className="text-fp-gold"
-              >
-                Sign in
+                Coba Mode Demo
               </Link>
             </div>
           </div>
@@ -315,14 +308,14 @@ export default function HeroBanner() {
         {/* Headline & Subtitle in the right-offset sky pocket, resting right above the skyline */}
         <div className="relative z-20 mt-[15svh] ml-auto w-full max-w-[295px] px-6 text-left">
           <h1 className="font-display text-[36px] font-medium leading-[1.06] tracking-[-0.02em] text-fp-ivory [text-shadow:0_2px_14px_rgba(11,38,34,0.32)]">
-            Enter Your
+            Kenali Arah
             <br />
-            FuturePath
+            Masa Depanmu
           </h1>
 
           <p className="mt-2.5 text-[14px] font-light leading-[1.5] text-fp-ivory/90 text-justify [text-shadow:0_1px_10px_rgba(11,38,34,0.35)]">
-            Map your skills, test real choices, and explore realistic paths for
-            your future.
+            Petakan skill, uji pilihan nyata, dan jelajahi jalur masa depan
+            yang realistis untukmu.
           </p>
         </div>
 
@@ -332,16 +325,16 @@ export default function HeroBanner() {
         {/* Balanced 50/50 Buttons anchored cleanly at the bottom dark edge */}
         <div className="relative z-20 grid grid-cols-2 gap-3 px-6 pb-[max(1.75rem,env(safe-area-inset-bottom))]">
           <Link
-            href="/discover"
+            href="/auth"
             className="inline-flex h-12 items-center justify-center rounded-xl bg-fp-gold px-4 text-[14px] font-semibold text-fp-emerald-deep transition-colors hover:bg-fp-gold-soft active:scale-[0.98]"
           >
-            Start Discovery
+            Mulai Sekarang
           </Link>
           <Link
             href="/demo"
             className="inline-flex h-12 items-center justify-center rounded-xl border border-fp-ivory/50 bg-fp-emerald/60 px-4 text-[14px] font-medium text-fp-ivory transition-colors hover:border-fp-ivory/80 hover:bg-fp-emerald/80 active:scale-[0.98]"
           >
-            Try Demo
+            Coba Demo
           </Link>
         </div>
       </section>
@@ -401,53 +394,44 @@ export default function HeroBanner() {
 
           <div className="flex items-center gap-8 text-xs font-medium text-fp-ivory/80">
             <Link
-              href="/discover"
-              className="transition-colors hover:text-fp-ivory"
-            >
-              Discover
-            </Link>
-            <Link
               href="/demo"
               className="transition-colors hover:text-fp-ivory"
             >
-              Demo
+              Mode Demo
             </Link>
             <Link
               href="/auth"
-              className="inline-flex items-center gap-2 border border-fp-ivory/30 bg-fp-emerald-deep/45 px-4 py-2 text-xs font-medium text-fp-ivory transition-colors hover:border-fp-gold"
+              className="inline-flex items-center gap-2 rounded-lg border border-fp-ivory/35 bg-fp-emerald/55 px-4 py-2 text-xs font-medium text-fp-ivory transition-colors hover:border-fp-gold"
             >
-              <span className="h-1.5 w-1.5 rounded-full bg-fp-gold" />
-              <span>Sign in</span>
+              Masuk
             </Link>
           </div>
         </nav>
 
         {/* Unified Editorial Centerpiece nestled inside the open upper-center sky */}
         <div className="relative z-20 mx-auto mt-6 xl:mt-10 flex w-full max-w-xl flex-col items-center px-6 text-center">
-          <h1 className="font-display text-5xl xl:text-[56px] font-normal leading-[1.08] tracking-[-0.02em] text-fp-ivory">
-            Enter Your FuturePath
+          <h1 className="font-display text-5xl xl:text-[56px] font-medium leading-[1.08] tracking-[-0.02em] text-fp-ivory">
+            Kenali Arah Masa Depanmu
           </h1>
 
-          <p className="mt-3 max-w-md text-sm xl:text-[15px] font-light leading-relaxed text-fp-ivory/82">
-            Discover what you are good at, map your skills honestly, and
-            simulate realistic paths for your future.
+          <p className="mt-3 max-w-md text-sm xl:text-[15px] font-light leading-relaxed text-fp-ivory/85">
+            Petakan skill, uji pilihan nyata, dan jelajahi jalur masa depan yang
+            realistis untukmu.
           </p>
 
           {/* Unified Sleek Editorial Buttons */}
           <div className="mt-6 flex items-center justify-center gap-3">
             <Link
-              href="/discover"
-              className="inline-flex items-center gap-2.5 border border-fp-gold/65 bg-fp-emerald/90 px-6 py-2.5 text-xs font-medium text-fp-ivory transition-colors hover:border-fp-gold hover:bg-fp-emerald-deep"
+              href="/auth"
+              className="inline-flex h-11 items-center justify-center rounded-xl bg-fp-gold px-6 text-sm font-semibold text-fp-emerald-deep transition-colors hover:bg-fp-gold-soft"
             >
-              <span className="h-1.5 w-1.5 rounded-full bg-fp-gold" />
-              <span>Start Discovery</span>
+              Mulai Sekarang
             </Link>
             <Link
               href="/demo"
-              className="inline-flex items-center gap-2.5 border border-fp-ivory/30 bg-fp-emerald-deep/55 px-6 py-2.5 text-xs font-medium text-fp-ivory transition-colors hover:border-fp-ivory/60 hover:bg-fp-emerald-deep/80"
+              className="inline-flex h-11 items-center justify-center rounded-xl border border-fp-ivory/40 bg-fp-emerald/55 px-6 text-sm font-medium text-fp-ivory transition-colors hover:border-fp-ivory/75 hover:bg-fp-emerald/80"
             >
-              <span className="h-1.5 w-1.5 rounded-full bg-fp-ivory/75" />
-              <span>Try Live Demo</span>
+              Coba Mode Demo
             </Link>
           </div>
 

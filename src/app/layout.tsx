@@ -17,9 +17,9 @@ const outfit = Outfit({
 });
 
 export const metadata: Metadata = {
-  title: "FUTUREPATH — Discover Your Potential. Design Your Future.",
+  title: "FUTUREPATH — Kenali Potensimu. Rancang Masa Depanmu.",
   description:
-    "An interactive self-discovery and career exploration platform for teenagers aged 15–19. Map skills, challenge AI insights, and simulate future paths.",
+    "Platform eksplorasi potensi diri dan karier interaktif berbasis AI untuk remaja usia 15–19 tahun. Petakan skill, tantang hipotesis AI, dan simulasikan jalur masa depanmu.",
 };
 
 export const viewport: Viewport = {
@@ -35,7 +35,7 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="id"
       className={`${plusJakartaSans.variable} ${outfit.variable} h-full antialiased`}
     >
       <body className="min-h-full bg-fp-ivory text-fp-emerald-deep font-sans selection:bg-fp-gold/30 selection:text-fp-emerald-deep">
