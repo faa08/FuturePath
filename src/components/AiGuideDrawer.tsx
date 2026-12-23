@@ -220,22 +220,55 @@ export default function AiGuideDrawer({
           {messages.length === 0 ? (
             /* Centered Open Empty State (reference #2 inspired, FUTUREPATH palette) */
             <div className="flex h-full flex-col items-center justify-center text-center pb-8">
+              {/* Opsi 1: Interactive Fanned Deck (tilted overlapping chips in brand palette) */}
               <div
                 aria-label="Terhubung ke seluruh profil FuturePath"
-                className="flex items-center gap-3 text-fp-emerald/70"
+                className="flex items-center justify-center"
               >
-                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-fp-surface shadow-[0_2px_10px_rgba(18,60,53,0.06)]">
-                  <Compass className="h-4 w-4" />
-                </span>
-                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-fp-surface shadow-[0_2px_10px_rgba(18,60,53,0.06)] text-fp-gold">
-                  <Layers className="h-4 w-4" />
-                </span>
-                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-fp-surface shadow-[0_2px_10px_rgba(18,60,53,0.06)] text-fp-sky">
-                  <GitBranch className="h-4 w-4" />
-                </span>
-                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-fp-surface shadow-[0_2px_10px_rgba(18,60,53,0.06)]">
-                  <Map className="h-4 w-4" />
-                </span>
+                {[
+                  {
+                    label: "Kenali Diri",
+                    prompt: "Bantu jelaskan pola dari hasil Kenali Diriku.",
+                    icon: Compass,
+                    className:
+                      "-rotate-6 bg-fp-emerald text-fp-ivory -mr-1.5 z-10",
+                  },
+                  {
+                    label: "Peta Skill",
+                    prompt: "Skill mana yang paling menarik untuk aku coba dulu?",
+                    icon: Layers,
+                    className:
+                      "rotate-3 -translate-y-1 bg-fp-gold text-fp-emerald-deep -mr-1.5 z-20",
+                  },
+                  {
+                    label: "What-If",
+                    prompt: "Bantu aku membandingkan dua jalur karier yang cocok.",
+                    icon: GitBranch,
+                    className:
+                      "-rotate-3 translate-y-0.5 bg-fp-sky text-fp-emerald-deep -mr-1.5 z-30",
+                  },
+                  {
+                    label: "Roadmap",
+                    prompt: "Tambahkan 1 tantangan 7 hari ke roadmapku.",
+                    icon: Map,
+                    className:
+                      "rotate-6 bg-fp-surface text-fp-emerald border border-fp-border z-20",
+                  },
+                ].map((chip) => {
+                  const Icon = chip.icon;
+                  return (
+                    <button
+                      key={chip.label}
+                      type="button"
+                      title={`Tanya tentang ${chip.label}`}
+                      aria-label={`Tanya tentang ${chip.label}`}
+                      onClick={() => sendMessage(chip.prompt)}
+                      className={`flex h-11 w-11 items-center justify-center rounded-2xl shadow-[0_6px_18px_rgba(18,60,53,0.12)] transition-transform duration-200 hover:z-40 hover:-translate-y-1.5 hover:rotate-0 hover:scale-110 active:scale-95 cursor-pointer ${chip.className}`}
+                    >
+                      <Icon className="h-[18px] w-[18px]" />
+                    </button>
+                  );
+                })}
               </div>
 
               <h3 className="mt-5 font-display text-[26px] font-medium leading-[1.16] tracking-[-0.02em] text-fp-emerald">

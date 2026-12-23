@@ -88,11 +88,55 @@ body {
   will-change: transform, opacity;
 }
 
+/* Crisp GPU-only number pop for 3-2-1 Discover countdown */
+@keyframes fp-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.72) translate3d(0, 0, 0);
+  }
+  35% {
+    opacity: 1;
+    transform: scale(1.06) translate3d(0, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+.animate-fp-pop {
+  animation: fp-pop 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-fp-breathe,
   .animate-fp-sun-glow,
-  .animate-fp-pin-ring {
+  .animate-fp-pin-ring,
+  .animate-fp-pop {
     animation: none;
     will-change: auto;
+  }
+}
+
+@media print {
+  body {
+    background-color: #ffffff;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  @page {
+    size: A4;
+    margin: 10mm;
   }
 }

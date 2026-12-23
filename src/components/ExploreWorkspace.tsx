@@ -2,15 +2,6 @@
 
 import { useState, type FormEvent } from "react";
 import {
-  BarChart,
-  Bar,
-  XAxis,
-  YAxis,
-  ResponsiveContainer,
-  Tooltip,
-  CartesianGrid,
-} from "recharts";
-import {
   Bookmark,
   ChevronDown,
   ChevronUp,
@@ -36,17 +27,17 @@ const PRESET_SCENARIOS = [
     pathB: "Product Design (UI/UX)",
   },
   {
-    label: "Kuliah Lokal vs Luar Negeri",
+    label: "Lokal vs Luar",
     pathA: "Kuliah di Indonesia",
     pathB: "Kuliah di Luar Negeri",
   },
   {
-    label: "Wirausaha vs Karier Korporat",
+    label: "Usaha vs Kerja",
     pathA: "Bangun Usaha Sendiri",
     pathB: "Bekerja di Perusahaan",
   },
   {
-    label: "Fokus Kepemimpinan vs Spesialis",
+    label: "Lead vs Spesialis",
     pathA: "Product / Project Manager",
     pathB: "Spesialis Teknis / Riset",
   },
@@ -79,8 +70,9 @@ export default function ExploreWorkspace({
   const [activeTab, setActiveTab] = useState<"simulator" | "careers">("simulator");
 
   // Simulator state
-  const [pathA, setPathA] = useState("Software Engineering");
-  const [pathB, setPathB] = useState("Product Design (UI/UX)");
+  const [pathA, setPathA] = useState("");
+  const [pathB, setPathB] = useState("");
+  const [activeSimPath, setActiveSimPath] = useState<"a" | "b">("a");
   const [simulating, setSimulating] = useState(false);
   const [simError, setSimError] = useState<string | null>(null);
   const [activeSim, setActiveSim] = useState<FutureSimulation | null>(
@@ -122,6 +114,7 @@ export default function ExploreWorkspace({
 
       const sim = data.simulation as FutureSimulation;
       setActiveSim(sim);
+      setActiveSimPath("a");
       setSimHistory((prev) => [
         { id: data.id, created_at: new Date().toISOString(), simulation: sim },
         ...prev,
@@ -172,20 +165,13 @@ export default function ExploreWorkspace({
     }
   };
 
-  const rampChartData = activeSim
-    ? [
-        {
-          name: activeSim.path_a.title,
-          min: activeSim.path_a.learning_time_months.min,
-          max: activeSim.path_a.learning_time_months.max,
-        },
-        {
-          name: activeSim.path_b.title,
-          min: activeSim.path_b.learning_time_months.min,
-          max: activeSim.path_b.learning_time_months.max,
-        },
-      ]
-    : [];
+  const maxLearningMonths = activeSim
+    ? Math.max(
+        activeSim.path_a.learning_time_months.max,
+        activeSim.path_b.learning_time_months.max,
+        1
+      )
+    : 1;
 
   return (
     <div className="space-y-6">
@@ -236,23 +222,31 @@ export default function ExploreWorkspace({
           {/* Scenario Builder Card */}
           <form
             onSubmit={runSimulation}
-            className="rounded-2xl border border-fp-border bg-fp-surface p-5 space-y-4"
+            className="space-y-4 rounded-[28px] bg-fp-surface p-5 shadow-[0_8px_28px_rgba(18,60,53,0.06)]"
           >
-            <div className="flex flex-wrap gap-1.5">
-              {PRESET_SCENARIOS.map((preset) => (
-                <button
-                  key={preset.label}
-                  type="button"
-                  onClick={() => {
-                    setPathA(preset.pathA);
-                    setPathB(preset.pathB);
-                    setSimError(null);
-                  }}
-                  className="rounded-full border border-fp-border bg-fp-ivory/70 px-3 py-1 text-[11px] font-medium text-fp-emerald transition-colors hover:border-fp-emerald/45 cursor-pointer"
-                >
-                  {preset.label}
-                </button>
-              ))}
+            <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
+              {PRESET_SCENARIOS.map((preset) => {
+                const isSelected =
+                  pathA.trim() === preset.pathA && pathB.trim() === preset.pathB;
+                return (
+                  <button
+                    key={preset.label}
+                    type="button"
+                    onClick={() => {
+                      setPathA(preset.pathA);
+                      setPathB(preset.pathB);
+                      setSimError(null);
+                    }}
+                    className={`h-9 truncate rounded-full px-3 text-[11.5px] font-medium transition-colors cursor-pointer sm:px-3.5 ${
+                      isSelected
+                        ? "bg-fp-emerald text-fp-ivory shadow-[0_4px_12px_rgba(18,60,53,0.14)]"
+                        : "bg-fp-ivory/80 text-fp-emerald hover:bg-fp-ivory"
+                    }`}
+                  >
+                    {preset.label}
+                  </button>
+                );
+              })}
             </div>
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-11 sm:items-end">
@@ -307,7 +301,7 @@ export default function ExploreWorkspace({
             <button
               type="submit"
               disabled={simulating}
-              className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-fp-emerald px-5 text-sm font-semibold text-fp-ivory transition-colors hover:bg-fp-emerald-deep disabled:opacity-60 sm:w-auto cursor-pointer"
+              className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-fp-emerald px-6 text-sm font-semibold text-fp-ivory transition-colors hover:bg-fp-emerald-deep disabled:opacity-60 sm:w-auto cursor-pointer"
             >
               {simulating ? (
                 <>
@@ -323,88 +317,148 @@ export default function ExploreWorkspace({
             </button>
           </form>
 
-          {/* Active Side-by-Side Simulation Output */}
+          {/* Active Simulation Output (Opsi A: Segmented Toggle on mobile, Side-by-Side on desktop) */}
           {activeSim ? (
             <div className="space-y-4">
-              {/* Summary & Disclaimer Banner */}
-              <section className="rounded-2xl bg-fp-emerald p-5 text-fp-ivory">
-                <p className="text-xs font-medium text-fp-gold">
-                  Hasil Simulasi Skenario
+              {/* Compact Emerald Summary Banner */}
+              <section className="rounded-[28px] bg-fp-emerald p-5 text-fp-ivory shadow-[0_10px_28px_rgba(18,60,53,0.14)] sm:p-6">
+                <p className="text-[11px] font-medium text-fp-gold">
+                  Hasil Simulasi
                 </p>
-                <h2 className="mt-1 font-display text-xl font-medium">
+                <h2 className="mt-1 font-display text-lg font-medium leading-snug sm:text-xl">
                   {activeSim.scenario_question}
                 </h2>
-                <p className="mt-2 text-sm font-light leading-relaxed text-fp-ivory/85">
+                <p className="mt-2 text-[13px] font-light leading-relaxed text-fp-ivory/85">
                   {activeSim.comparison_summary}
                 </p>
-                <p className="mt-3 rounded-xl bg-fp-ivory/10 px-3.5 py-2 text-xs text-fp-ivory">
-                  <span className="font-semibold text-fp-gold">
-                    Pertanyaan kunci:
-                  </span>{" "}
+                <p className="mt-3 border-l-2 border-fp-gold pl-3 text-xs leading-relaxed text-fp-ivory/95">
+                  <span className="font-semibold text-fp-gold">Tanya dirimu:</span>{" "}
                   {activeSim.key_decision_question}
                 </p>
-                <p className="mt-2.5 text-[11px] text-fp-ivory/65">
+                <p className="mt-3 text-[10.5px] leading-relaxed text-fp-ivory/60">
                   {activeSim.uncertainty_disclaimer}
                 </p>
               </section>
 
-              {/* Learning Time Visual Comparison (Recharts) */}
-              <section className="rounded-2xl border border-fp-border bg-fp-surface p-5">
-                <h3 className="text-sm font-semibold text-fp-emerald">
-                  Perkiraan Waktu Belajar Awal (Bulan)
-                </h3>
-                <p className="mt-0.5 text-xs text-fp-muted">
-                  Rentang realistis dari pemula sampai nyaman mengerjakan proyek nyata.
-                </p>
-                <div className="mt-3 h-40 w-full">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <BarChart
-                      data={rampChartData}
-                      layout="vertical"
-                      margin={{ top: 4, right: 20, left: 10, bottom: 4 }}
-                    >
-                      <CartesianGrid strokeDasharray="3 3" stroke="#DFD8C8" horizontal={false} />
-                      <XAxis type="number" tick={{ fontSize: 11, fill: "#4A5D59" }} unit=" bln" />
-                      <YAxis
-                        type="category"
-                        dataKey="name"
-                        width={120}
-                        tick={{ fontSize: 11, fill: "#123C35", fontWeight: 500 }}
-                      />
-                      <Tooltip
-                        formatter={(val, name) => [
-                          `${val} bulan`,
-                          name === "min" ? "Paling cepat" : "Rata-rata nyaman",
-                        ]}
-                        contentStyle={{
-                          backgroundColor: "#F5F1E8",
-                          borderColor: "#DFD8C8",
-                          borderRadius: "10px",
-                          fontSize: "12px",
-                        }}
-                      />
-                      <Bar dataKey="min" name="min" fill="#77C9E8" radius={[0, 6, 6, 0]} />
-                      <Bar dataKey="max" name="max" fill="#123C35" radius={[0, 6, 6, 0]} />
-                    </BarChart>
-                  </ResponsiveContainer>
+              {/* Compact Pure-CSS Learning Time Bars (zero Recharts box/outline) */}
+              <section className="rounded-[24px] bg-fp-surface px-5 py-4 shadow-[0_6px_22px_rgba(18,60,53,0.05)]">
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="text-xs font-semibold text-fp-emerald">
+                    Perkiraan Waktu Belajar Awal
+                  </h3>
+                  <span className="text-[10.5px] text-fp-muted">dalam bulan</span>
+                </div>
+
+                <div className="mt-3 space-y-2.5">
+                  {[
+                    {
+                      key: "a" as const,
+                      label: activeSim.path_a.title,
+                      min: activeSim.path_a.learning_time_months.min,
+                      max: activeSim.path_a.learning_time_months.max,
+                      trackClass: "bg-fp-emerald/35",
+                      fillClass: "bg-fp-emerald",
+                    },
+                    {
+                      key: "b" as const,
+                      label: activeSim.path_b.title,
+                      min: activeSim.path_b.learning_time_months.min,
+                      max: activeSim.path_b.learning_time_months.max,
+                      trackClass: "bg-fp-sky/40",
+                      fillClass: "bg-fp-sky",
+                    },
+                  ].map((item) => {
+                    const widthPct = Math.max(
+                      12,
+                      Math.round((item.max / maxLearningMonths) * 100)
+                    );
+                    const minPct = Math.min(
+                      100,
+                      Math.round((item.min / item.max) * 100)
+                    );
+                    return (
+                      <div key={item.key} className="space-y-1">
+                        <div className="flex items-center justify-between gap-2 text-xs">
+                          <span className="truncate font-medium text-fp-emerald-deep">
+                            {item.label}
+                          </span>
+                          <span className="shrink-0 font-semibold text-fp-emerald">
+                            {item.min}–{item.max} bln
+                          </span>
+                        </div>
+                        <div className="h-2.5 w-full overflow-hidden rounded-full bg-fp-ivory">
+                          <div
+                            className={`relative h-full rounded-full ${item.trackClass}`}
+                            style={{ width: `${widthPct}%` }}
+                          >
+                            <div
+                              className={`h-full rounded-full ${item.fillClass}`}
+                              style={{ width: `${minPct}%` }}
+                            />
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })}
                 </div>
               </section>
 
-              {/* Side-by-Side Path Cards */}
+              {/* Mobile Segmented Toggle: Jalur A vs Jalur B */}
+              <div className="grid grid-cols-2 gap-1 rounded-full bg-fp-surface p-1 shadow-[0_4px_16px_rgba(18,60,53,0.06)] lg:hidden">
+                {[
+                  { id: "a" as const, tag: "Jalur A", title: activeSim.path_a.title },
+                  { id: "b" as const, tag: "Jalur B", title: activeSim.path_b.title },
+                ].map((tab) => {
+                  const active = activeSimPath === tab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      onClick={() => setActiveSimPath(tab.id)}
+                      className={`flex h-10 flex-col items-center justify-center rounded-full px-3 transition-colors cursor-pointer ${
+                        active
+                          ? "bg-fp-emerald text-fp-ivory"
+                          : "text-fp-muted hover:text-fp-emerald"
+                      }`}
+                    >
+                      <span className="max-w-full truncate text-xs font-semibold">
+                        {tab.title}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Clean Borderless Path Cards (toggle on mobile, side-by-side on desktop) */}
               <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
                 {[
-                  { path: activeSim.path_a, label: "Jalur A", accent: "border-fp-emerald/45" },
-                  { path: activeSim.path_b, label: "Jalur B", accent: "border-fp-gold" },
-                ].map(({ path, label, accent }) => (
+                  {
+                    id: "a" as const,
+                    path: activeSim.path_a,
+                    label: "Jalur A",
+                    dot: "bg-fp-emerald",
+                  },
+                  {
+                    id: "b" as const,
+                    path: activeSim.path_b,
+                    label: "Jalur B",
+                    dot: "bg-fp-sky",
+                  },
+                ].map(({ id, path, label, dot }) => (
                   <article
-                    key={label}
-                    className={`flex flex-col rounded-2xl border ${accent} bg-fp-surface p-5 space-y-3.5`}
+                    key={id}
+                    className={`${
+                      activeSimPath === id ? "flex" : "hidden lg:flex"
+                    } flex-col space-y-4 rounded-[28px] bg-fp-surface p-5 shadow-[0_8px_28px_rgba(18,60,53,0.06)]`}
                   >
                     <div>
-                      <span className="text-[11px] font-semibold text-fp-muted">
-                        {label} · {path.learning_time_months.min}–{path.learning_time_months.max} bulan
-                      </span>
-                      <h3 className="mt-0.5 font-display text-xl font-medium text-fp-emerald">
+                      <div className="flex items-center gap-2">
+                        <span className={`h-2 w-2 rounded-full ${dot}`} />
+                        <span className="text-[11px] font-semibold text-fp-muted">
+                          {label} · {path.learning_time_months.min}–{path.learning_time_months.max} bulan
+                        </span>
+                      </div>
+                      <h3 className="mt-1 font-display text-xl font-medium text-fp-emerald">
                         {path.title}
                       </h3>
                       <p className="mt-1 text-xs leading-relaxed text-fp-muted">
@@ -428,39 +482,45 @@ export default function ExploreWorkspace({
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 text-xs">
-                      <div className="rounded-xl bg-fp-ivory/75 p-3">
+                    <div className="grid grid-cols-1 gap-3.5 border-t border-fp-ivory pt-3.5 text-xs sm:grid-cols-2">
+                      <div>
                         <p className="font-semibold text-fp-emerald">Peluang</p>
-                        <ul className="mt-1.5 space-y-1 text-fp-muted list-disc pl-4">
+                        <ul className="mt-1.5 space-y-1.5 text-fp-muted">
                           {path.opportunities.map((o) => (
-                            <li key={o}>{o}</li>
+                            <li key={o} className="flex gap-2">
+                              <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-fp-emerald" />
+                              <span>{o}</span>
+                            </li>
                           ))}
                         </ul>
                       </div>
-                      <div className="rounded-xl bg-fp-ivory/75 p-3">
+                      <div>
                         <p className="font-semibold text-fp-emerald">Tantangan</p>
-                        <ul className="mt-1.5 space-y-1 text-fp-muted list-disc pl-4">
+                        <ul className="mt-1.5 space-y-1.5 text-fp-muted">
                           {path.challenges.map((c) => (
-                            <li key={c}>{c}</li>
+                            <li key={c} className="flex gap-2">
+                              <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-fp-gold" />
+                              <span>{c}</span>
+                            </li>
                           ))}
                         </ul>
                       </div>
                     </div>
 
-                    <div className="text-xs text-fp-muted space-y-1">
+                    <div className="space-y-1 border-t border-fp-ivory pt-3 text-xs text-fp-muted">
                       <p>
-                        <span className="font-semibold text-fp-emerald">Jalur pendidikan:</span>{" "}
+                        <span className="font-semibold text-fp-emerald">Pendidikan:</span>{" "}
                         {path.education_requirements.join(", ")}
                       </p>
                       <p>
-                        <span className="font-semibold text-fp-emerald">Rute alternatif:</span>{" "}
+                        <span className="font-semibold text-fp-emerald">Alternatif:</span>{" "}
                         {path.alternative_routes.join(", ")}
                       </p>
                     </div>
 
-                    <div className="mt-auto rounded-xl border border-fp-gold/50 bg-fp-gold/10 p-3 text-xs">
+                    <div className="mt-auto rounded-2xl bg-fp-gold/15 p-3.5 text-xs">
                       <p className="inline-flex items-center gap-1.5 font-semibold text-fp-emerald-deep">
-                        <FlaskConical className="h-3.5 w-3.5 text-fp-gold" />
+                        <FlaskConical className="h-3.5 w-3.5 text-fp-emerald" />
                         <span>Tes 7 hari pertama</span>
                       </p>
                       <p className="mt-1 leading-relaxed text-fp-emerald-deep/90">
@@ -472,29 +532,41 @@ export default function ExploreWorkspace({
               </div>
             </div>
           ) : (
-            <div className="rounded-2xl border border-dashed border-fp-border bg-fp-surface p-6 text-center text-sm text-fp-muted">
-              Pilih salah satu skenario cepat di atas atau tulis dua jalurmu sendiri,
+            <div className="rounded-[24px] bg-fp-surface p-6 text-center text-sm text-fp-muted shadow-[0_6px_22px_rgba(18,60,53,0.05)]">
+              Pilih skenario cepat di atas atau tulis dua jalurmu sendiri,
               lalu tekan <strong>Bandingkan Kedua Jalur</strong>.
             </div>
           )}
 
-          {/* Previous Simulations Strip */}
+          {/* Previous Simulations — Single-Row Swipeable Strip */}
           {simHistory.length > 1 && (
             <section className="space-y-2">
-              <h3 className="text-xs font-semibold text-fp-muted">
-                Riwayat simulasi tersimpan
+              <h3 className="px-1 text-xs font-semibold text-fp-muted">
+                Riwayat simulasi
               </h3>
-              <div className="flex flex-wrap gap-2">
-                {simHistory.slice(0, 5).map((rec) => (
-                  <button
-                    key={rec.id}
-                    type="button"
-                    onClick={() => setActiveSim(rec.simulation)}
-                    className="rounded-xl border border-fp-border bg-fp-surface px-3 py-1.5 text-xs font-medium text-fp-emerald hover:border-fp-emerald/45 cursor-pointer"
-                  >
-                    {rec.simulation.path_a.title} vs {rec.simulation.path_b.title}
-                  </button>
-                ))}
+              <div className="no-scrollbar flex items-center gap-2 overflow-x-auto py-0.5">
+                {simHistory.slice(0, 6).map((rec) => {
+                  const isCurrent =
+                    activeSim?.scenario_question ===
+                    rec.simulation.scenario_question;
+                  return (
+                    <button
+                      key={rec.id}
+                      type="button"
+                      onClick={() => {
+                        setActiveSim(rec.simulation);
+                        setActiveSimPath("a");
+                      }}
+                      className={`h-9 shrink-0 whitespace-nowrap rounded-full px-3.5 text-xs font-medium transition-colors cursor-pointer ${
+                        isCurrent
+                          ? "bg-fp-emerald text-fp-ivory"
+                          : "bg-fp-surface text-fp-emerald shadow-[0_2px_10px_rgba(18,60,53,0.05)] hover:bg-fp-ivory"
+                      }`}
+                    >
+                      {rec.simulation.path_a.title} vs {rec.simulation.path_b.title}
+                    </button>
+                  );
+                })}
               </div>
             </section>
           )}

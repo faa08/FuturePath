@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { AiServiceError, generateStructuredJson } from "@/lib/ai/gemini";
 import { sanitizeUserText } from "@/lib/ai/safety";
-import { getCurrentWorkspaceSession, getHomeDashboardData } from "@/lib/data/session";
+import { getCurrentWorkspaceSession } from "@/lib/data/session";
 import { FutureSimulationSchema } from "@/lib/schemas/ai";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
@@ -37,12 +37,6 @@ export async function POST(request: Request) {
     180
   );
 
-  const data = await getHomeDashboardData(session);
-  const skillContext = data.skills
-    .slice(0, 8)
-    .map((s) => `${s.skill_name} (${s.status})`)
-    .join(", ");
-
   try {
     const aiRes = await generateStructuredJson({
       language: "id",
@@ -55,7 +49,7 @@ export async function POST(request: Request) {
     "title": "${pathA}",
     "tagline": "string ringkas 1 kalimat",
     "learning_time_months": { "min": 6, "max": 18 },
-    "required_skills": ["string", "..."],
+    "required_skills": ["3-5 skill nyata spesifik untuk ${pathA}"],
     "education_requirements": ["string"],
     "opportunities": ["string"],
     "challenges": ["string"],
@@ -66,7 +60,7 @@ export async function POST(request: Request) {
     "title": "${pathB}",
     "tagline": "string ringkas 1 kalimat",
     "learning_time_months": { "min": 6, "max": 18 },
-    "required_skills": ["string", "..."],
+    "required_skills": ["3-5 skill nyata spesifik untuk ${pathB}"],
     "education_requirements": ["string"],
     "opportunities": ["string"],
     "challenges": ["string"],
@@ -77,16 +71,17 @@ export async function POST(request: Request) {
   "key_decision_question": "string 1 pertanyaan reflektif penentu",
   "uncertainty_disclaimer": "string tegas bahwa ini skenario, bukan prediksi pasti"
 }`,
-      prompt: `Buat simulasi skenario "What-If" berdampingan untuk remaja Indonesia (15–19 tahun).
+      prompt: `Buat simulasi skenario "What-If" berdampingan yang objektif untuk remaja Indonesia (15–19 tahun).
 
 PERTANYAAN SIMULASI: "${question}"
 JALUR A: "${pathA}"
 JALUR B: "${pathB}"
-KONTEKS SKILL SAAT INI: ${skillContext || "Masih awal eksplorasi"}
 
 ATURAN:
-- Bandingkan keduanya secara seimbang (jangan bias memihak satu jalur).
+- Bandingkan keduanya secara seimbang dan netral (jangan bias memihak satu jalur).
+- Untuk "required_skills", analisis secara mandiri & objektif skill nyata yang benar-benar dibutuhkan di dunia studi/kerja untuk masing-masing jalur ("${pathA}" dan "${pathB}"), berisi 3–5 skill spesifik yang membedakan kedua jalur tersebut.
 - Estimasi "learning_time_months" harus masuk akal untuk pemula hingga siap bikin proyek nyata.
+- Selalu gunakan sapaan akrab "kamu" (jangan "Anda").
 - Selalu tekankan di "uncertainty_disclaimer" bahwa ini adalah skenario eksploratif, bukan ramalan pasti.`,
     });
 
