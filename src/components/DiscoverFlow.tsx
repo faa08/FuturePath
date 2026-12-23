@@ -381,7 +381,7 @@ export default function DiscoverFlow({
     return (
       <div className="fixed inset-0 z-50 flex flex-col bg-fp-ivory text-fp-emerald-deep">
         {/* Minimal Focus Top Bar */}
-        <div className="mx-auto w-full max-w-xl px-5 pt-5 pb-3">
+        <div className="mx-auto w-full max-w-xl px-5 pt-5 pb-3 lg:max-w-2xl">
           <div className="flex items-center justify-between gap-3">
             <button
               type="button"
@@ -420,7 +420,7 @@ export default function DiscoverFlow({
         </div>
 
         {/* Centered Scenario Stage — fits effortlessly on 1 phone screen! */}
-        <div className="mx-auto flex w-full max-w-xl flex-1 flex-col justify-center overflow-y-auto px-5 py-2">
+        <div className="mx-auto flex w-full max-w-xl flex-1 flex-col justify-center overflow-y-auto px-5 py-2 lg:max-w-2xl">
           {showWhy && (
             <p className="mb-3 rounded-2xl bg-fp-surface px-4 py-2.5 text-xs leading-relaxed text-fp-muted shadow-[0_2px_10px_rgba(18,60,53,0.05)]">
               <span className="font-semibold text-fp-emerald">Kenapa ditanya:</span>{" "}
@@ -522,7 +522,7 @@ export default function DiscoverFlow({
         </div>
 
         {/* Sticky Bottom Focus CTA */}
-        <div className="mx-auto w-full max-w-xl px-5 pt-2 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
+        <div className="mx-auto w-full max-w-xl px-5 pt-2 pb-[max(1.25rem,env(safe-area-inset-bottom))] lg:max-w-2xl">
           <button
             type="button"
             disabled={!selectedOptionId || loadingNext}
@@ -553,7 +553,7 @@ export default function DiscoverFlow({
   // --- VIEW: READY TO ANALYZE (Symmetrical, zero cutoff above bottom dock!) ---
   if (view === "ready") {
     return (
-      <div className="mx-auto max-w-md space-y-3.5 pt-2 sm:pt-6">
+      <div className="mx-auto max-w-md space-y-3.5 pt-2 sm:pt-6 lg:max-w-lg">
         <section className="rounded-[28px] bg-fp-surface px-6 py-7 text-center shadow-[0_6px_26px_rgba(18,60,53,0.06)]">
           <span className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-full bg-fp-emerald text-fp-gold shadow-[0_6px_18px_rgba(18,60,53,0.16)]">
             <Check className="h-5 w-5 stroke-[2.5]" />
@@ -656,7 +656,7 @@ export default function DiscoverFlow({
   // --- VIEW: FRESH AI ANALYSIS SUMMARY (Compact, symmetrical & progressive disclosure!) ---
   if (analysisResult) {
     return (
-      <div className="mx-auto max-w-xl space-y-4 pt-1">
+      <div className="mx-auto max-w-xl space-y-4 pt-1 lg:max-w-3xl">
         {/* Compact Hero Summary Card */}
         <section className="rounded-[28px] bg-fp-emerald p-5 text-fp-ivory shadow-[0_12px_32px_rgba(18,60,53,0.16)] sm:p-6">
           <div className="flex items-center justify-between gap-2">

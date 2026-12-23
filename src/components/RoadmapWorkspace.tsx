@@ -186,6 +186,9 @@ export default function RoadmapWorkspace({
         </button>
       </section>
 
+      <div className="space-y-4 lg:grid lg:grid-cols-12 lg:items-start lg:gap-7 lg:space-y-0">
+      {/* Left Column on Desktop: Progress + Vertical Horizon Switcher + Add */}
+      <div className="space-y-4 lg:col-span-4">
       {/* Compact Borderless Progress Card */}
       <section className="rounded-[24px] bg-fp-surface p-4 shadow-[0_8px_28px_rgba(18,60,53,0.06)] sm:p-5">
         <div className="flex items-baseline justify-between gap-2">
@@ -215,8 +218,8 @@ export default function RoadmapWorkspace({
       </section>
 
       {/* Horizon Switcher + Circular Add Button */}
-      <div className="flex items-center gap-2">
-        <div className="grid min-w-0 flex-1 grid-cols-3 gap-1 rounded-full bg-fp-surface p-1 shadow-[0_4px_16px_rgba(18,60,53,0.05)]">
+      <div className="flex items-center gap-2 lg:flex-col lg:items-stretch lg:gap-3">
+        <div className="grid min-w-0 flex-1 grid-cols-3 gap-1 rounded-full bg-fp-surface p-1 shadow-[0_4px_16px_rgba(18,60,53,0.05)] lg:grid-cols-1 lg:rounded-[24px] lg:p-2">
           {(["short", "medium", "long"] as RoadmapHorizon[]).map((h) => {
             const count = items.filter((i) => i.horizon === h).length;
             const active = activeHorizon === h;
@@ -228,17 +231,17 @@ export default function RoadmapWorkspace({
                   setActiveHorizon(h);
                   setExpandedId(null);
                 }}
-                className={`rounded-full px-2 py-2 text-center transition-colors cursor-pointer ${
+                className={`rounded-full px-2 py-2 text-center transition-colors cursor-pointer lg:flex lg:items-center lg:justify-between lg:rounded-2xl lg:px-4 lg:py-3 lg:text-left ${
                   active
                     ? "bg-fp-emerald text-fp-ivory"
-                    : "text-fp-muted hover:text-fp-emerald"
+                    : "text-fp-muted hover:text-fp-emerald lg:hover:bg-fp-ivory/50"
                 }`}
               >
-                <span className="block truncate text-xs font-semibold">
+                <span className="block truncate text-xs font-semibold lg:text-sm">
                   {HORIZON_META[h].label}
                 </span>
                 <span
-                  className={`block text-[10px] ${
+                  className={`block text-[10px] lg:text-xs ${
                     active ? "text-fp-ivory/75" : "text-fp-muted/75"
                   }`}
                 >
@@ -256,11 +259,16 @@ export default function RoadmapWorkspace({
             setShowAddForm(true);
           }}
           aria-label="Tambah target baru"
-          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-fp-emerald text-fp-ivory shadow-[0_6px_16px_rgba(18,60,53,0.16)] transition-colors hover:bg-fp-emerald-deep cursor-pointer"
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-fp-emerald text-fp-ivory shadow-[0_6px_16px_rgba(18,60,53,0.16)] transition-colors hover:bg-fp-emerald-deep cursor-pointer lg:w-full lg:gap-2 lg:text-xs lg:font-semibold"
         >
           <Plus className="h-4 w-4" />
+          <span className="hidden lg:inline">Tambah Target</span>
         </button>
       </div>
+      </div>
+
+      {/* Right Column on Desktop: Checklist & Alerts */}
+      <div className="space-y-4 lg:col-span-8">
 
       {error && !showAddForm && (
         <div
@@ -393,6 +401,8 @@ export default function RoadmapWorkspace({
           </ul>
         </div>
       )}
+      </div>
+      </div>
 
       {/* Add Target Pop-up Modal */}
       {showAddForm && (

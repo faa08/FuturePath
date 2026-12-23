@@ -3,209 +3,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import { X, Check } from "lucide-react";
-
-type LandmarkId = "discover" | "skills" | "simulate";
-
-interface Landmark {
-  id: LandmarkId;
-  step: string;
-  label: string;
-  title: string;
-  summary: string;
-  ctaLabel: string;
-}
-
-const LANDMARKS: Landmark[] = [
-  {
-    id: "discover",
-    step: "01",
-    label: "Kenali Diri",
-    title: "Kenali polamu lewat pilihan nyata",
-    summary:
-      "Enam skenario adaptif yang menyesuaikan jawabanmu—lengkap dengan bukti yang bisa kamu koreksi.",
-    ctaLabel: "Coba skenario",
-  },
-  {
-    id: "skills",
-    step: "02",
-    label: "Skill",
-    title: "Petakan skill dengan jujur",
-    summary:
-      "Pisahkan skill yang sudah dikuasai, sedang dibangun, ingin dipelajari, dan yang belum sempat dicoba.",
-    ctaLabel: "Lihat peta skill",
-  },
-  {
-    id: "simulate",
-    step: "03",
-    label: "What-If",
-    title: "Simulasikan jalur sebelum memilih",
-    summary:
-      "Bandingkan dua arah karier berdampingan—waktu belajar, tantangan, dan eksperimen 7 hari.",
-    ctaLabel: "Jalankan simulasi",
-  },
-];
-
-type SkillStatus = "Sudah bisa" | "Dibangun" | "Ingin belajar" | "Belum dicoba";
-const SKILL_ORDER: SkillStatus[] = [
-  "Sudah bisa",
-  "Dibangun",
-  "Ingin belajar",
-  "Belum dicoba",
-];
-
-const INITIAL_SKILLS: { name: string; status: SkillStatus }[] = [
-  { name: "Visual thinking", status: "Sudah bisa" },
-  { name: "Python & logika", status: "Dibangun" },
-  { name: "Public speaking", status: "Ingin belajar" },
-  { name: "Riset pengguna", status: "Belum dicoba" },
-];
-
-function InteractiveSnippet({
-  activeId,
-  scenarioChoice,
-  setScenarioChoice,
-  skills,
-  onCycleSkill,
-  simPath,
-  setSimPath,
-}: {
-  activeId: LandmarkId;
-  scenarioChoice: "interview" | "prototype";
-  setScenarioChoice: (v: "interview" | "prototype") => void;
-  skills: { name: string; status: SkillStatus }[];
-  onCycleSkill: (i: number) => void;
-  simPath: "software" | "design";
-  setSimPath: (v: "software" | "design") => void;
-}) {
-  if (activeId === "discover") {
-    return (
-      <div className="mt-3 space-y-2">
-        <p className="text-[11px] text-fp-ivory/75">
-          Pendaftar acara sekolah sepi. Langkah pertamamu?
-        </p>
-        <div className="grid grid-cols-2 gap-1.5">
-          <button
-            type="button"
-            onClick={() => setScenarioChoice("interview")}
-            className={`border px-2.5 py-1.5 text-left text-[11px] transition-colors cursor-pointer ${
-              scenarioChoice === "interview"
-                ? "border-fp-gold bg-fp-gold/15 text-fp-ivory"
-                : "border-fp-ivory/15 bg-fp-emerald-deep/60 text-fp-ivory/70 hover:border-fp-ivory/35"
-            }`}
-          >
-            Tanya 5 teman alasannya
-          </button>
-          <button
-            type="button"
-            onClick={() => setScenarioChoice("prototype")}
-            className={`border px-2.5 py-1.5 text-left text-[11px] transition-colors cursor-pointer ${
-              scenarioChoice === "prototype"
-                ? "border-fp-gold bg-fp-gold/15 text-fp-ivory"
-                : "border-fp-ivory/15 bg-fp-emerald-deep/60 text-fp-ivory/70 hover:border-fp-ivory/35"
-            }`}
-          >
-            Rancang ulang alur daftar
-          </button>
-        </div>
-        <p className="text-[11px] leading-relaxed text-fp-ivory/80">
-          <span className="font-medium text-fp-gold">● </span>
-          <span>
-            {scenarioChoice === "interview"
-              ? "Sinyal: mencari akar masalah (riset & strategi). Bisa dikoreksi."
-              : "Sinyal: iterasi visual & cepat (desain & produk). Bisa dikoreksi."}
-          </span>
-        </p>
-      </div>
-    );
-  }
-
-  if (activeId === "skills") {
-    return (
-      <div className="mt-3">
-        <p className="text-[11px] text-fp-ivory/70">Ketuk skill untuk ubah tahap:</p>
-        <div className="mt-2 flex flex-wrap gap-1.5">
-          {skills.map((skill, idx) => (
-            <button
-              key={skill.name}
-              type="button"
-              onClick={() => onCycleSkill(idx)}
-              className={`inline-flex items-center gap-1 border px-2 py-1 text-[11px] transition-colors cursor-pointer ${
-                skill.status === "Sudah bisa"
-                  ? "border-fp-gold bg-fp-gold/20 text-fp-ivory"
-                  : skill.status === "Dibangun"
-                    ? "border-fp-sky/60 bg-fp-sky/10 text-fp-ivory"
-                    : "border-fp-ivory/20 bg-fp-emerald-deep/60 text-fp-ivory/75"
-              }`}
-            >
-              {skill.status === "Sudah bisa" && <Check className="h-2.5 w-2.5 text-fp-gold" />}
-              <span>{skill.name}</span>
-              <span className="text-[10px] text-fp-ivory/55">({skill.status})</span>
-            </button>
-          ))}
-        </div>
-      </div>
-    );
-  }
-
-  return (
-    <div className="mt-3 space-y-2">
-      <div className="flex gap-1.5">
-        <button
-          type="button"
-          onClick={() => setSimPath("software")}
-          className={`border px-2.5 py-1 text-[11px] transition-colors cursor-pointer ${
-            simPath === "software"
-              ? "border-fp-gold bg-fp-gold/15 text-fp-ivory"
-              : "border-fp-ivory/15 text-fp-ivory/65"
-          }`}
-        >
-          What if: Software
-        </button>
-        <button
-          type="button"
-          onClick={() => setSimPath("design")}
-          className={`border px-2.5 py-1 text-[11px] transition-colors cursor-pointer ${
-            simPath === "design"
-              ? "border-fp-gold bg-fp-gold/15 text-fp-ivory"
-              : "border-fp-ivory/15 text-fp-ivory/65"
-          }`}
-        >
-          What if: Desain
-        </button>
-      </div>
-      <p className="text-[11px] leading-relaxed text-fp-ivory/80">
-        {simPath === "software"
-          ? "12–18 bln belajar · Permintaan tinggi, butuh sabar saat debugging · Coba: buat alat mini 1 halaman untuk sekolah."
-          : "6–12 bln portofolio · Gabungan empati & visual, butuh tahan kritik · Coba: redesain 1 layar aplikasi yang membingungkan."}
-      </p>
-    </div>
-  );
-}
+import { X } from "lucide-react";
 
 export default function HeroBanner() {
-  const [activeId, setActiveId] = useState<LandmarkId | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [scenarioChoice, setScenarioChoice] = useState<"interview" | "prototype">(
-    "interview"
-  );
-  const [skills, setSkills] = useState(INITIAL_SKILLS);
-  const [simPath, setSimPath] = useState<"software" | "design">("software");
-
-  const activeLandmark = activeId
-    ? LANDMARKS.find((l) => l.id === activeId) ?? null
-    : null;
-
-  const cycleSkill = (index: number) => {
-    setSkills((prev) =>
-      prev.map((item, i) => {
-        if (i !== index) return item;
-        const next =
-          (SKILL_ORDER.indexOf(item.status) + 1) % SKILL_ORDER.length;
-        return { ...item, status: SKILL_ORDER[next] };
-      })
-    );
-  };
 
   return (
     <header className="relative w-full">
@@ -369,135 +170,57 @@ export default function HeroBanner() {
             }}
           />
 
-          {/* Whisper-light top sky gradient for crisp Ivory text legibility */}
+          {/* Soft top sky gradient for crisp Ivory nav & centerpiece legibility */}
           <div
             aria-hidden="true"
-            className="absolute inset-x-0 top-0 h-[48%]"
+            className="absolute inset-x-0 top-0 h-[46%]"
             style={{
               background:
-                "linear-gradient(180deg, rgba(11,38,34,0.62) 0%, rgba(11,38,34,0.28) 56%, rgba(11,38,34,0) 100%)",
+                "linear-gradient(180deg, rgba(11,38,34,0.68) 0%, rgba(11,38,34,0.34) 52%, rgba(11,38,34,0) 100%)",
             }}
           />
         </div>
 
-        {/* Minimal Top Navigation */}
+        {/* Ultra-Clean Minimal Desktop Wordmark Only */}
         <nav
           aria-label="Desktop primary navigation"
-          className="relative z-20 mx-auto flex w-full max-w-7xl items-center justify-between px-10 pt-7"
+          className="relative z-20 flex w-full items-center px-10 pt-8 xl:px-16"
         >
           <Link
             href="/"
-            className="font-brand text-[15px] font-semibold tracking-[0.18em] text-fp-ivory"
+            className="font-brand text-[18px] font-semibold tracking-[0.2em] text-fp-ivory [text-shadow:0_2px_10px_rgba(11,38,34,0.35)]"
           >
             FUTUREPATH
           </Link>
-
-          <div className="flex items-center gap-8 text-xs font-medium text-fp-ivory/80">
-            <Link
-              href="/demo"
-              className="transition-colors hover:text-fp-ivory"
-            >
-              Mode Demo
-            </Link>
-            <Link
-              href="/auth"
-              className="inline-flex items-center gap-2 rounded-lg border border-fp-ivory/35 bg-fp-emerald/55 px-4 py-2 text-xs font-medium text-fp-ivory transition-colors hover:border-fp-gold"
-            >
-              Masuk
-            </Link>
-          </div>
         </nav>
 
-        {/* Unified Editorial Centerpiece nestled inside the open upper-center sky */}
-        <div className="relative z-20 mx-auto mt-6 xl:mt-10 flex w-full max-w-xl flex-col items-center px-6 text-center">
-          <h1 className="font-display text-5xl xl:text-[56px] font-medium leading-[1.08] tracking-[-0.02em] text-fp-ivory">
+        {/* Centered Editorial Hero positioned in the optical center of the viewport */}
+        <div className="relative z-20 mx-auto my-auto flex w-full max-w-4xl flex-col items-center px-8 pb-12 text-center xl:pb-16">
+          <h1 className="font-display text-5xl font-medium leading-[1.06] tracking-[-0.025em] text-fp-ivory [text-shadow:0_4px_20px_rgba(11,38,34,0.35)] xl:whitespace-nowrap xl:text-[62px]">
             Kenali Arah Masa Depanmu
           </h1>
 
-          <p className="mt-3 max-w-md text-sm xl:text-[15px] font-light leading-relaxed text-fp-ivory/85">
+          <p className="mt-4 max-w-2xl text-[15px] font-light leading-relaxed text-fp-ivory/92 [text-shadow:0_2px_12px_rgba(11,38,34,0.38)] xl:text-[17px]">
             Petakan skill, uji pilihan nyata, dan jelajahi jalur masa depan yang
             realistis untukmu.
           </p>
 
-          {/* Unified Sleek Editorial Buttons */}
-          <div className="mt-6 flex items-center justify-center gap-3">
+          {/* Unified Pill CTAs matching entire app */}
+          <div className="mt-7 flex items-center justify-center gap-3.5">
             <Link
               href="/auth"
-              className="inline-flex h-11 items-center justify-center rounded-xl bg-fp-gold px-6 text-sm font-semibold text-fp-emerald-deep transition-colors hover:bg-fp-gold-soft"
+              className="inline-flex h-12 items-center justify-center rounded-full bg-fp-gold px-8 text-[15px] font-semibold text-fp-emerald-deep shadow-[0_8px_24px_rgba(11,38,34,0.22)] transition-colors hover:bg-fp-gold-soft"
             >
               Mulai Sekarang
             </Link>
             <Link
               href="/demo"
-              className="inline-flex h-11 items-center justify-center rounded-xl border border-fp-ivory/40 bg-fp-emerald/55 px-6 text-sm font-medium text-fp-ivory transition-colors hover:border-fp-ivory/75 hover:bg-fp-emerald/80"
+              className="inline-flex h-12 items-center justify-center rounded-full border border-fp-ivory/55 bg-fp-emerald/60 px-8 text-[15px] font-medium text-fp-ivory backdrop-blur-sm transition-colors hover:border-fp-ivory hover:bg-fp-emerald/85"
             >
               Coba Mode Demo
             </Link>
           </div>
-
-          {/* Quiet Integrated Stage Preview Row */}
-          <div className="mt-5 flex items-center justify-center gap-6 text-xs text-fp-ivory/75">
-            {LANDMARKS.map((item) => {
-              const isSelected = activeId === item.id;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() =>
-                    setActiveId((prev) => (prev === item.id ? null : item.id))
-                  }
-                  className={`inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
-                    isSelected
-                      ? "text-fp-ivory font-medium"
-                      : "hover:text-fp-ivory"
-                  }`}
-                >
-                  <span
-                    className={`h-1.5 w-1.5 rounded-full transition-colors ${
-                      isSelected ? "bg-fp-gold scale-125" : "bg-fp-gold/60"
-                    }`}
-                  />
-                  <span>{item.label}</span>
-                </button>
-              );
-            })}
-          </div>
         </div>
-
-        {/* Compact Expandable Preview Card (only appears when user clicks a stage) */}
-        {activeLandmark && (
-          <div className="relative z-30 mx-auto mt-auto mb-8 w-full max-w-md px-6">
-            <div className="border border-fp-ivory/20 bg-fp-emerald-deep/92 p-4 text-left text-fp-ivory shadow-2xl backdrop-blur-md">
-              <div className="flex items-start justify-between gap-3">
-                <div>
-                  <p className="text-[10px] tracking-[0.14em] text-fp-gold uppercase">
-                    {activeLandmark.step} / {activeLandmark.label}
-                  </p>
-                  <h2 className="mt-0.5 font-display text-lg font-normal text-fp-ivory">
-                    {activeLandmark.title}
-                  </h2>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setActiveId(null)}
-                  aria-label="Close preview"
-                  className="p-1 text-fp-ivory/60 hover:text-fp-ivory cursor-pointer"
-                >
-                  <X className="h-4 w-4" />
-                </button>
-              </div>
-              <InteractiveSnippet
-                activeId={activeLandmark.id}
-                scenarioChoice={scenarioChoice}
-                setScenarioChoice={setScenarioChoice}
-                skills={skills}
-                onCycleSkill={cycleSkill}
-                simPath={simPath}
-                setSimPath={setSimPath}
-              />
-            </div>
-          </div>
-        )}
       </section>
     </header>
   );

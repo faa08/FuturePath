@@ -646,7 +646,7 @@ export default function ExploreWorkspace({
               </div>
             )
           ) : (
-            <div className="space-y-3">
+            <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 lg:items-start">
               {careers.map((career) => {
                 const badge = MATCH_BADGE[career.match_signal];
                 const expanded = expandedCareerId === career.id;

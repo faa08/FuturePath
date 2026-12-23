@@ -134,10 +134,12 @@ export default function HomeHub({ initialData }: { initialData: HomeDashboardDat
         </p>
       </section>
 
+      {/* Main Desktop Split Layout: FuturePass left (7 cols), Switcher + Details right (5 cols) */}
+      <div className="space-y-6 lg:grid lg:grid-cols-12 lg:items-start lg:gap-7 lg:space-y-0">
       {/* FuturePass — Signature Expedition Ticket (Konsep A) */}
       <section
         aria-label="FuturePass perjalananmu"
-        className="relative overflow-hidden rounded-[28px] bg-fp-emerald text-fp-ivory shadow-[0_14px_36px_rgba(18,60,53,0.18)]"
+        className="relative overflow-hidden rounded-[28px] bg-fp-emerald text-fp-ivory shadow-[0_14px_36px_rgba(18,60,53,0.18)] lg:col-span-7"
       >
         {/* Subtle decorative orbital arc echoing the hero artwork */}
         <svg
@@ -274,6 +276,8 @@ export default function HomeHub({ initialData }: { initialData: HomeDashboardDat
         </div>
       </section>
 
+      {/* Right Desktop Column (stacks naturally beneath FuturePass on mobile) */}
+      <div className="space-y-5 lg:col-span-5">
       {/* Clean 3-tab Pill Switcher positioned below the main Progress Card (zero edge clipping) */}
       <div className="grid grid-cols-3 gap-2">
         {(
@@ -556,6 +560,8 @@ export default function HomeHub({ initialData }: { initialData: HomeDashboardDat
           )}
         </section>
       )}
+      </div>
+      </div>
     </div>
   );
 }

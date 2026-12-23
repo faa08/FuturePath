@@ -54,11 +54,11 @@ export default function AppShell({
     <div className="flex min-h-[100svh] flex-col bg-fp-ivory text-fp-emerald-deep">
       {/* Clean Airy Top Bar — circular icon buttons on mobile, full pills on desktop */}
       <header className="sticky top-0 z-40 bg-fp-ivory/95 backdrop-blur-sm">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:h-[72px]">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:h-[76px] lg:px-10 xl:px-14">
           <div className="flex items-center gap-2.5">
             <Link
               href="/home"
-              className="font-brand text-[15px] font-semibold tracking-[0.16em] text-fp-emerald"
+              className="font-brand text-[15px] font-semibold tracking-[0.16em] text-fp-emerald lg:text-[17px]"
             >
               FUTUREPATH
             </Link>
@@ -125,7 +125,7 @@ export default function AppShell({
       </header>
 
       {/* Main Content Area (generous bottom clearance for curved mobile dock) */}
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 pt-2 pb-28 sm:px-6 lg:pt-6 lg:pb-12">
+      <main className="mx-auto w-full max-w-7xl flex-1 px-4 pt-2 pb-28 sm:px-6 lg:px-10 lg:pt-8 lg:pb-14 xl:px-14">
         {children}
       </main>
 

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
@@ -126,19 +127,55 @@ export default function AuthPage() {
   };
 
   return (
-    <main className="flex min-h-[100svh] flex-col bg-fp-ivory px-4 py-4 sm:px-6">
-      {/* Subtle top back button only (zero duplicate wordmark) */}
-      <header className="mx-auto flex w-full max-w-md items-center">
+    <main className="min-h-[100svh] bg-fp-ivory lg:grid lg:grid-cols-12">
+      {/* Desktop Left Editorial Artwork Panel (hidden on mobile) */}
+      <aside className="relative hidden overflow-hidden bg-fp-emerald lg:col-span-6 lg:flex lg:flex-col lg:justify-between lg:p-12 xl:p-16">
+        <Image
+          src="/hero-futurepath-mobile.jpg"
+          alt="Teenager looking toward golden stairs and a future skyline"
+          fill
+          priority
+          sizes="50vw"
+          className="object-cover object-bottom"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(11,38,34,0.72) 0%, rgba(11,38,34,0.22) 45%, rgba(11,38,34,0.78) 100%)",
+          }}
+        />
         <Link
           href="/"
-          aria-label="Kembali ke beranda"
-          className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-fp-surface text-fp-emerald shadow-[0_2px_10px_rgba(18,60,53,0.06)] transition-colors hover:bg-fp-emerald hover:text-fp-ivory"
+          className="relative z-10 w-fit font-brand text-[18px] font-semibold tracking-[0.2em] text-fp-ivory"
         >
-          <ArrowLeft className="h-4 w-4" />
+          FUTUREPATH
         </Link>
-      </header>
+        <div className="relative z-10 max-w-md space-y-2 text-fp-ivory">
+          <p className="font-display text-3xl font-medium leading-tight tracking-[-0.02em] xl:text-4xl">
+            Kenali potensimu. Rancang masa depanmu.
+          </p>
+          <p className="text-sm font-light leading-relaxed text-fp-ivory/80">
+            Peta eksplorasi diri yang jujur, adaptif, dan tetap dalam kendalimu.
+          </p>
+        </div>
+      </aside>
 
-      <div className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center py-3">
+      {/* Right Column: Clean Form Card (full-screen zero-scroll on mobile) */}
+      <div className="flex min-h-[100svh] flex-col px-4 py-4 sm:px-6 lg:col-span-6 lg:justify-center lg:px-12 xl:px-16">
+        {/* Subtle top back button only */}
+        <header className="mx-auto flex w-full max-w-md items-center lg:absolute lg:top-8 lg:right-10 lg:w-auto">
+          <Link
+            href="/"
+            aria-label="Kembali ke beranda"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-fp-surface text-fp-emerald shadow-[0_2px_10px_rgba(18,60,53,0.06)] transition-colors hover:bg-fp-emerald hover:text-fp-ivory lg:h-10 lg:w-10"
+          >
+            <ArrowLeft className="h-4 w-4" />
+          </Link>
+        </header>
+
+        <div className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center py-3 lg:flex-none">
         <div className="rounded-[30px] bg-fp-surface px-6 py-6 shadow-[0_14px_40px_rgba(18,60,53,0.07)] sm:px-8 sm:py-7">
           {/* Clean FUTUREPATH wordmark replacing the SVG emblem */}
           <div className="flex flex-col items-center text-center">
@@ -311,6 +348,7 @@ export default function AuthPage() {
             Bukan diagnosis psikologi atau label permanen.
           </p>
         </div>
+      </div>
       </div>
     </main>
   );

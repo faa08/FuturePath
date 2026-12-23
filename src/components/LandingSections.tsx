@@ -80,7 +80,7 @@ export default function LandingSections() {
 
   return (
     <div className="bg-fp-ivory text-fp-emerald-deep">
-      <div className="mx-auto max-w-5xl space-y-12 px-4 py-14 sm:px-6 sm:space-y-16 sm:py-20">
+      <div className="mx-auto max-w-7xl space-y-12 px-4 py-14 sm:px-6 sm:space-y-16 sm:py-20 lg:px-12 xl:px-16">
         {/* 01: Alur 4 Tahap — 1 clean divided card */}
         <section className="space-y-5">
           <div className="space-y-1.5">
@@ -349,7 +349,7 @@ export default function LandingSections() {
 
       {/* Minimal Footer */}
       <footer className="border-t border-fp-border/70">
-        <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-2 px-4 py-6 text-center sm:flex-row sm:px-6 sm:text-left">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-6 text-center sm:flex-row sm:px-6 sm:text-left lg:px-12 xl:px-16">
           <span className="font-brand text-[12px] font-semibold tracking-[0.18em] text-fp-emerald">
             FUTUREPATH
           </span>

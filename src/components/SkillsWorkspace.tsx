@@ -417,9 +417,9 @@ export default function SkillsWorkspace({
           TAB 1: SWIPEABLE STACKED INSIGHT DECK (HITL CHALLENGE AI)
           ================================================================ */}
       {activeTab === "insights" && (
-        <div className="mx-auto max-w-lg space-y-5">
+        <div className="mx-auto max-w-lg space-y-5 lg:mx-0 lg:grid lg:max-w-none lg:grid-cols-12 lg:items-start lg:gap-8 lg:space-y-0">
           {insights.length === 0 ? (
-            <div className="rounded-[28px] bg-fp-surface p-6 text-center shadow-[0_6px_24px_rgba(18,60,53,0.05)]">
+            <div className="rounded-[28px] bg-fp-surface p-6 text-center shadow-[0_6px_24px_rgba(18,60,53,0.05)] lg:col-span-12">
               <h2 className="font-display text-lg font-medium text-fp-emerald">
                 Belum ada insight potensi
               </h2>
@@ -437,6 +437,7 @@ export default function SkillsWorkspace({
             </div>
           ) : (
             <>
+              <div className="space-y-5 lg:col-span-7">
               {/* Stacked Swipeable Card Deck */}
               <div className="relative isolate pt-1 pb-7">
                 {insights.map((_, offset) => {
@@ -699,6 +700,73 @@ export default function SkillsWorkspace({
                   </Link>
                 </div>
               )}
+              </div>
+
+              {/* Desktop Right Companion Panel: HITL Review Progress & Quick Index */}
+              <aside className="hidden rounded-[28px] bg-fp-surface p-6 shadow-[0_8px_28px_rgba(18,60,53,0.06)] lg:col-span-5 lg:block">
+                <div className="flex items-baseline justify-between gap-2">
+                  <h3 className="font-display text-lg font-medium text-fp-emerald">
+                    Daftar Insight
+                  </h3>
+                  <span className="text-xs font-semibold text-fp-muted">
+                    {reviewedCount}/{insights.length} ditinjau
+                  </span>
+                </div>
+                <div className="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-fp-ivory">
+                  <div
+                    className="h-full rounded-full bg-fp-emerald transition-all duration-300"
+                    style={{
+                      width: `${Math.round((reviewedCount / insights.length) * 100)}%`,
+                    }}
+                  />
+                </div>
+                <ul className="mt-5 divide-y divide-fp-ivory">
+                  {insights.map((it, idx) => {
+                    const isCurrent = idx === safeActiveIndex;
+                    return (
+                      <li key={it.id}>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setChallengingId(null);
+                            setInsightError(null);
+                            setActiveIndex(idx);
+                          }}
+                          className={`flex w-full items-center justify-between gap-3 rounded-xl px-3 py-3 text-left transition-colors cursor-pointer ${
+                            isCurrent
+                              ? "bg-fp-ivory/80 text-fp-emerald"
+                              : "hover:bg-fp-ivory/40"
+                          }`}
+                        >
+                          <div className="min-w-0 flex-1">
+                            <p className="truncate text-sm font-semibold text-fp-emerald-deep">
+                              {it.title}
+                            </p>
+                            <p className="mt-0.5 text-[11px] text-fp-muted">
+                              {EVIDENCE_BADGE[it.evidence_type].label}
+                            </p>
+                          </div>
+                          <span
+                            className={`shrink-0 rounded-full px-2.5 py-0.5 text-[10.5px] font-semibold ${
+                              it.hitl_status === "accepted"
+                                ? "bg-fp-emerald text-fp-ivory"
+                                : it.hitl_status === "revised"
+                                  ? "bg-fp-gold/30 text-fp-emerald-deep"
+                                  : "bg-fp-ivory text-fp-muted"
+                            }`}
+                          >
+                            {it.hitl_status === "accepted"
+                              ? "Disetujui"
+                              : it.hitl_status === "revised"
+                                ? "Direvisi"
+                                : "Menunggu"}
+                          </span>
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </aside>
             </>
           )}
         </div>
