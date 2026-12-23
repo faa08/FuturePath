@@ -53,7 +53,7 @@ export default function AppShell({
   return (
     <div className="flex min-h-[100svh] flex-col bg-fp-ivory text-fp-emerald-deep">
       {/* Clean Airy Top Bar — circular icon buttons on mobile, full pills on desktop */}
-      <header className="sticky top-0 z-40 bg-fp-ivory/95 backdrop-blur-sm print:hidden">
+      <header className="sticky top-0 z-40 bg-fp-ivory/95 backdrop-blur-sm">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:h-[72px]">
           <div className="flex items-center gap-2.5">
             <Link
@@ -125,7 +125,7 @@ export default function AppShell({
       </header>
 
       {/* Main Content Area (generous bottom clearance for curved mobile dock) */}
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 pt-2 pb-28 sm:px-6 lg:pt-6 lg:pb-12 print:max-w-none print:p-0">
+      <main className="mx-auto w-full max-w-6xl flex-1 px-4 pt-2 pb-28 sm:px-6 lg:pt-6 lg:pb-12">
         {children}
       </main>
 
@@ -139,7 +139,7 @@ export default function AppShell({
       {/* Mobile Curved Deep Emerald Bottom Dock (active item expands into Ivory pill!) */}
       <nav
         aria-label="Navigasi bawah"
-        className="fixed inset-x-0 bottom-0 z-40 rounded-t-[28px] bg-fp-emerald px-3 pt-2.5 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-10px_30px_rgba(18,60,53,0.18)] lg:hidden print:hidden"
+        className="fixed inset-x-0 bottom-0 z-40 rounded-t-[28px] bg-fp-emerald px-3 pt-2.5 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-10px_30px_rgba(18,60,53,0.18)] lg:hidden"
       >
         <div className="mx-auto flex max-w-md items-center justify-between gap-1">
           {NAV_ITEMS.map((item) => {

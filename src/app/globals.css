@@ -127,16 +127,3 @@ body {
     will-change: auto;
   }
 }
-
-@media print {
-  body {
-    background-color: #ffffff;
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
-  }
-
-  @page {
-    size: A4;
-    margin: 10mm;
-  }
-}

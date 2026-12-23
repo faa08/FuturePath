@@ -1,7 +1,9 @@
 "use client";
 
+import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import {
+  ArrowRight,
   Bookmark,
   ChevronDown,
   ChevronUp,
@@ -61,11 +63,13 @@ const MATCH_BADGE: Record<
 interface ExploreWorkspaceProps {
   initialCareers: CareerExplorationItem[];
   initialSimulations: SavedSimulationRecord[];
+  needsAssessment?: boolean;
 }
 
 export default function ExploreWorkspace({
   initialCareers,
   initialSimulations,
+  needsAssessment = false,
 }: ExploreWorkspaceProps) {
   const [activeTab, setActiveTab] = useState<"simulator" | "careers">("simulator");
 
@@ -186,11 +190,11 @@ export default function ExploreWorkspace({
           </h1>
         </div>
 
-        <div className="grid w-full grid-cols-2 rounded-xl border border-fp-border bg-fp-surface p-1 sm:w-auto">
+        <div className="grid w-full grid-cols-2 rounded-full bg-fp-surface p-1 shadow-[0_4px_16px_rgba(18,60,53,0.05)] sm:w-auto">
           <button
             type="button"
             onClick={() => setActiveTab("simulator")}
-            className={`inline-flex h-9 items-center justify-center gap-1.5 rounded-lg px-4 text-xs font-semibold transition-colors cursor-pointer ${
+            className={`inline-flex h-9 items-center justify-center gap-1.5 rounded-full px-4 text-xs font-semibold transition-colors cursor-pointer ${
               activeTab === "simulator"
                 ? "bg-fp-emerald text-fp-ivory"
                 : "text-fp-muted hover:text-fp-emerald"
@@ -202,7 +206,7 @@ export default function ExploreWorkspace({
           <button
             type="button"
             onClick={() => setActiveTab("careers")}
-            className={`inline-flex h-9 items-center justify-center gap-1.5 rounded-lg px-4 text-xs font-semibold transition-colors cursor-pointer ${
+            className={`inline-flex h-9 items-center justify-center gap-1.5 rounded-full px-4 text-xs font-semibold transition-colors cursor-pointer ${
               activeTab === "careers"
                 ? "bg-fp-emerald text-fp-ivory"
                 : "text-fp-muted hover:text-fp-emerald"
@@ -574,30 +578,29 @@ export default function ExploreWorkspace({
       )}
 
       {/* ================================================================
-          TAB 2: CAREER EXPLORATION (MULTI-OPTION + TRADE-OFFS)
+          TAB 2: CAREER EXPLORATION (CLEAN BORDERLESS ACCORDION)
           ================================================================ */}
       {activeTab === "careers" && (
         <div className="space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-fp-border bg-fp-surface p-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-[24px] bg-fp-surface px-5 py-4 shadow-[0_6px_22px_rgba(18,60,53,0.05)]">
             <p className="max-w-lg text-xs leading-relaxed text-fp-muted">
-              Kami tidak memaksamu memilih 1 profesi. Bandingkan beberapa kemungkinan
-              berdasarkan pola skill &amp; koreksi insight terbarumu.
+              Bandingkan beberapa arah dari pola skill &amp; koreksi insightmu — bukan memaksa 1 profesi.
             </p>
             <button
               type="button"
               disabled={generatingCareers}
               onClick={handleGenerateCareers}
-              className="inline-flex h-10 shrink-0 items-center gap-2 rounded-xl bg-fp-emerald px-4 text-xs font-semibold text-fp-ivory hover:bg-fp-emerald-deep disabled:opacity-60 cursor-pointer"
+              className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-fp-emerald px-4 text-xs font-semibold text-fp-ivory hover:bg-fp-emerald-deep disabled:opacity-60 cursor-pointer"
             >
               {generatingCareers ? (
                 <>
                   <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                  <span>AI menyusun opsi...</span>
+                  <span>Menyusun...</span>
                 </>
               ) : (
                 <>
                   <RefreshCw className="h-3.5 w-3.5 text-fp-gold" />
-                  <span>Perbarui Rekomendasi AI</span>
+                  <span>Perbarui AI</span>
                 </>
               )}
             </button>
@@ -606,17 +609,42 @@ export default function ExploreWorkspace({
           {careerError && (
             <div
               role="alert"
-              className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs text-red-800"
+              className="rounded-2xl bg-red-50 px-4 py-3 text-xs text-red-800"
             >
               {careerError}
             </div>
           )}
 
-          {careers.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-fp-border bg-fp-surface p-6 text-center text-sm text-fp-muted">
-              Belum ada arah karier. Tekan <strong>Perbarui Rekomendasi AI</strong> di
-              atas untuk membuatnya dari profilmu.
+          {needsAssessment && (
+            <div className="flex flex-col gap-3 rounded-[24px] bg-fp-emerald p-5 text-fp-ivory shadow-[0_8px_24px_rgba(18,60,53,0.14)] sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <p className="text-[11px] font-medium text-fp-gold">
+                  Langkah awal
+                </p>
+                <p className="mt-0.5 text-sm font-semibold">
+                  Isi Kenali Diri dulu biar rekomendasi akurat
+                </p>
+                <p className="mt-0.5 text-xs font-light text-fp-ivory/80">
+                  Cukup 6 skenario singkat sebelum AI memetakan arah karier yang cocok untukmu.
+                </p>
+              </div>
+              <Link
+                href="/discover"
+                className="inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-full bg-fp-gold px-5 text-xs font-semibold text-fp-emerald-deep hover:bg-fp-gold-soft"
+              >
+                <span>Mulai Kenali Diri</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
             </div>
+          )}
+
+          {careers.length === 0 ? (
+            !needsAssessment && (
+              <div className="rounded-[24px] bg-fp-surface p-6 text-center text-sm text-fp-muted shadow-[0_6px_22px_rgba(18,60,53,0.05)]">
+                Belum ada arah karier. Tekan <strong>Perbarui AI</strong> di atas
+                untuk menyusun dari profilmu.
+              </div>
+            )
           ) : (
             <div className="space-y-3">
               {careers.map((career) => {
@@ -626,7 +654,7 @@ export default function ExploreWorkspace({
                 return (
                   <article
                     key={career.id}
-                    className="rounded-2xl border border-fp-border bg-fp-surface p-5"
+                    className="rounded-[24px] bg-fp-surface p-5 shadow-[0_8px_28px_rgba(18,60,53,0.06)]"
                   >
                     <div className="flex items-start justify-between gap-3">
                       <button
@@ -639,14 +667,14 @@ export default function ExploreWorkspace({
                         className="min-w-0 flex-1 text-left cursor-pointer"
                       >
                         <span
-                          className={`inline-flex rounded-full px-2.5 py-0.5 text-[11px] font-medium ${badge.className}`}
+                          className={`inline-flex rounded-full px-2.5 py-0.5 text-[10.5px] font-semibold ${badge.className}`}
                         >
                           {badge.label}
                         </span>
-                        <h2 className="mt-2 font-display text-xl font-medium text-fp-emerald">
+                        <h2 className="mt-2 font-display text-lg font-medium leading-snug text-fp-emerald sm:text-xl">
                           {career.title}
                         </h2>
-                        <p className="mt-1 text-sm font-light leading-relaxed text-fp-muted">
+                        <p className="mt-1 text-xs leading-relaxed text-fp-muted">
                           {career.overview}
                         </p>
                       </button>
@@ -656,10 +684,10 @@ export default function ExploreWorkspace({
                           type="button"
                           onClick={() => handleToggleSaveCareer(career)}
                           aria-label={career.user_saved ? "Hapus simpanan" : "Simpan karier"}
-                          className={`flex h-9 w-9 items-center justify-center rounded-lg border transition-colors cursor-pointer ${
+                          className={`flex h-9 w-9 items-center justify-center rounded-full transition-colors cursor-pointer ${
                             career.user_saved
-                              ? "border-fp-gold bg-fp-gold/20 text-fp-emerald-deep"
-                              : "border-fp-border text-fp-muted hover:text-fp-emerald"
+                              ? "bg-fp-gold/25 text-fp-emerald-deep"
+                              : "bg-fp-ivory/80 text-fp-muted hover:text-fp-emerald"
                           }`}
                         >
                           <Bookmark
@@ -674,7 +702,7 @@ export default function ExploreWorkspace({
                             )
                           }
                           aria-label={expanded ? "Tutup detail" : "Buka detail"}
-                          className="flex h-9 w-9 items-center justify-center rounded-lg border border-fp-border text-fp-muted hover:text-fp-emerald cursor-pointer"
+                          className="flex h-9 w-9 items-center justify-center rounded-full bg-fp-ivory/80 text-fp-muted hover:text-fp-emerald cursor-pointer"
                         >
                           {expanded ? (
                             <ChevronUp className="h-4 w-4" />
@@ -686,72 +714,89 @@ export default function ExploreWorkspace({
                     </div>
 
                     {expanded && (
-                      <div className="mt-4 space-y-3 border-t border-fp-border pt-4 text-xs">
+                      <div className="mt-4 space-y-3.5 border-t border-fp-ivory pt-4 text-xs">
                         <p className="leading-relaxed text-fp-emerald-deep">
                           <span className="font-semibold text-fp-emerald">
-                            Mengapa mungkin cocok:
+                            Mengapa cocok:
                           </span>{" "}
                           {career.why_match}
                         </p>
 
-                        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                          <div className="rounded-xl bg-fp-ivory/75 p-3">
-                            <p className="font-semibold text-fp-emerald">
+                        <div className="space-y-2.5">
+                          <div>
+                            <p className="text-[11px] font-semibold text-fp-emerald">
                               Skill relevan
                             </p>
-                            <p className="mt-1 text-fp-muted">
-                              {career.relevant_skills.join(", ")}
-                            </p>
+                            <div className="mt-1 flex flex-wrap gap-1.5">
+                              {career.relevant_skills.map((sk) => (
+                                <span
+                                  key={sk}
+                                  className="rounded-full bg-fp-ivory px-2.5 py-0.5 text-[11px] text-fp-emerald-deep"
+                                >
+                                  {sk}
+                                </span>
+                              ))}
+                            </div>
                           </div>
-                          <div className="rounded-xl bg-fp-ivory/75 p-3">
-                            <p className="font-semibold text-fp-emerald">
+                          <div>
+                            <p className="text-[11px] font-semibold text-fp-emerald">
                               Perlu dikembangkan
                             </p>
-                            <p className="mt-1 text-fp-muted">
-                              {career.skills_to_develop.join(", ")}
-                            </p>
+                            <div className="mt-1 flex flex-wrap gap-1.5">
+                              {career.skills_to_develop.map((sk) => (
+                                <span
+                                  key={sk}
+                                  className="rounded-full bg-fp-sky/25 px-2.5 py-0.5 text-[11px] text-fp-emerald-deep"
+                                >
+                                  {sk}
+                                </span>
+                              ))}
+                            </div>
                           </div>
                         </div>
 
-                        <div className="space-y-1 text-fp-muted">
+                        <div className="space-y-1 border-t border-fp-ivory pt-3 text-fp-muted">
                           <p>
                             <span className="font-semibold text-fp-emerald">
-                              Jalur pendidikan:
+                              Pendidikan:
                             </span>{" "}
                             {career.education_paths.join(" · ")}
                           </p>
                           <p>
                             <span className="font-semibold text-fp-emerald">
-                              Alternatif lain:
+                              Alternatif:
                             </span>{" "}
                             {career.alternative_paths.join(" · ")}
                           </p>
                         </div>
 
                         {career.tradeoffs.length > 0 && (
-                          <div className="rounded-xl bg-fp-ivory/75 p-3">
-                            <p className="font-semibold text-fp-emerald">
-                              Kompromi (Trade-offs)
+                          <div className="border-t border-fp-ivory pt-3">
+                            <p className="text-[11px] font-semibold text-fp-emerald">
+                              Kompromi
                             </p>
                             <ul className="mt-1.5 space-y-1 text-fp-muted">
                               {career.tradeoffs.map((t) => (
-                                <li key={t.aspect}>
-                                  <span className="font-medium text-fp-emerald-deep">
-                                    {t.aspect}:
-                                  </span>{" "}
-                                  {t.note}
+                                <li key={t.aspect} className="flex gap-2">
+                                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-fp-gold" />
+                                  <span>
+                                    <span className="font-medium text-fp-emerald-deep">
+                                      {t.aspect}:
+                                    </span>{" "}
+                                    {t.note}
+                                  </span>
                                 </li>
                               ))}
                             </ul>
                           </div>
                         )}
 
-                        <div className="flex flex-col gap-2 rounded-xl border border-fp-gold/55 bg-fp-gold/10 p-3 sm:flex-row sm:items-center sm:justify-between">
+                        <div className="flex flex-col gap-2.5 rounded-2xl bg-fp-gold/15 p-3.5 sm:flex-row sm:items-center sm:justify-between">
                           <div>
                             <p className="font-semibold text-fp-emerald-deep">
                               Eksperimen 7 hari
                             </p>
-                            <p className="mt-0.5 text-fp-emerald-deep/90">
+                            <p className="mt-0.5 leading-relaxed text-fp-emerald-deep/90">
                               {career.real_world_experiment}
                             </p>
                           </div>
@@ -764,9 +809,10 @@ export default function ExploreWorkspace({
                               setPathA(career.title);
                               setPathB(other);
                               setActiveTab("simulator");
+                              setActiveSimPath("a");
                               runSimulation(undefined, career.title, other);
                             }}
-                            className="inline-flex h-9 shrink-0 items-center justify-center rounded-lg bg-fp-emerald px-3.5 text-[11px] font-semibold text-fp-ivory hover:bg-fp-emerald-deep cursor-pointer"
+                            className="inline-flex h-9 shrink-0 items-center justify-center rounded-full bg-fp-emerald px-4 text-[11px] font-semibold text-fp-ivory hover:bg-fp-emerald-deep cursor-pointer"
                           >
                             Simulasikan What-If
                           </button>

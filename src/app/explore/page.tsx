@@ -58,6 +58,7 @@ async function ExploreContent() {
       <ExploreWorkspace
         initialCareers={data.careers}
         initialSimulations={initialSimulations}
+        needsAssessment={data.completedAnswersCount < data.totalScenarioSteps}
       />
     </AppShell>
   );

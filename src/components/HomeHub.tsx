@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { ArrowRight, Check, FileText } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import type { HomeDashboardData, RoadmapItemRecord } from "@/lib/data/demo-profile";
 
 const STAGE_LABELS: Record<number, string> = {
@@ -124,24 +124,14 @@ export default function HomeHub({ initialData }: { initialData: HomeDashboardDat
 
   return (
     <div className="space-y-6">
-      {/* Big Clean Page Title + Quick e-Rapor Diri Entry */}
-      <section className="flex items-end justify-between gap-3">
-        <div className="min-w-0">
-          <h1 className="font-display text-[32px] font-medium leading-[1.08] tracking-[-0.025em] text-fp-emerald sm:text-4xl">
-            Halo, {profile.display_name}
-          </h1>
-          <p className="mt-1 text-xs font-normal text-fp-muted">
-            {profile.education_stage} · Usia {profile.age_band} tahun
-          </p>
-        </div>
-
-        <Link
-          href="/report"
-          className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full bg-fp-surface px-3.5 text-xs font-semibold text-fp-emerald shadow-[0_3px_12px_rgba(18,60,53,0.06)] transition-colors hover:bg-fp-emerald hover:text-fp-ivory"
-        >
-          <FileText className="h-3.5 w-3.5 text-fp-gold" />
-          <span>e-Rapor</span>
-        </Link>
+      {/* Big Clean Page Title */}
+      <section>
+        <h1 className="font-display text-[32px] font-medium leading-[1.08] tracking-[-0.025em] text-fp-emerald sm:text-4xl">
+          Halo, {profile.display_name}
+        </h1>
+        <p className="mt-1 text-xs font-normal text-fp-muted">
+          {profile.education_stage} · Usia {profile.age_band} tahun
+        </p>
       </section>
 
       {/* FuturePass — Signature Expedition Ticket (Konsep A) */}
@@ -396,14 +386,18 @@ export default function HomeHub({ initialData }: { initialData: HomeDashboardDat
                 </span>
                 <span
                   className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
-                    pendingInsights > 0
-                      ? "bg-fp-gold/30 text-fp-emerald-deep"
-                      : "bg-fp-emerald text-fp-ivory"
+                    insights.length === 0
+                      ? "bg-fp-ivory text-fp-muted"
+                      : pendingInsights > 0
+                        ? "bg-fp-gold/30 text-fp-emerald-deep"
+                        : "bg-fp-emerald text-fp-ivory"
                   }`}
                 >
-                  {pendingInsights > 0
-                    ? `${pendingInsights} menunggu`
-                    : "Sudah ditinjau"}
+                  {insights.length === 0
+                    ? "Belum ada"
+                    : pendingInsights > 0
+                      ? `${pendingInsights} menunggu`
+                      : "Sudah ditinjau"}
                 </span>
               </div>
 
@@ -420,7 +414,9 @@ export default function HomeHub({ initialData }: { initialData: HomeDashboardDat
                 />
               </div>
               <p className="mt-2.5 text-[11px] text-fp-muted">
-                {reviewedInsights} dari {insights.length} sudah kamu setujui atau koreksi.
+                {insights.length === 0
+                  ? "Selesaikan Kenali Diri untuk melihat insight pertamamu."
+                  : `${reviewedInsights} dari ${insights.length} sudah kamu setujui atau koreksi.`}
               </p>
             </Link>
           </div>

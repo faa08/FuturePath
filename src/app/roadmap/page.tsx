@@ -18,7 +18,10 @@ async function RoadmapContent() {
       displayName={data.profile.display_name}
       isDemo={session.mode === "demo"}
     >
-      <RoadmapWorkspace initialItems={data.roadmap} />
+      <RoadmapWorkspace
+        initialItems={data.roadmap}
+        needsAssessment={data.completedAnswersCount < data.totalScenarioSteps}
+      />
     </AppShell>
   );
 }
