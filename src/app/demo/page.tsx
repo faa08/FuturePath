@@ -60,7 +60,7 @@ export default function DemoEntryPage() {
         <div className="flex flex-col items-center gap-3">
           <Loader2 className="h-6 w-6 animate-spin text-fp-emerald" />
           <p className="font-display text-lg font-medium text-fp-emerald">
-            Menyiapkan profil demo Nadia...
+            Menyiapkan profil demo Desia...
           </p>
           <p className="text-xs text-fp-muted">
             Kamu bisa langsung menjelajahi semua fitur tanpa mendaftar.

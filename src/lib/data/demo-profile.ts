@@ -79,8 +79,8 @@ export interface HomeDashboardData {
 export const DEMO_COOKIE_NAME = "fp_demo";
 
 export const DEMO_PROFILE: ProfileSummary = {
-  id: "demo-nadia",
-  display_name: "Nadia",
+  id: "demo-desia",
+  display_name: "Desia",
   age_band: "17-18",
   education_stage: "Siswa SMA Kelas 11",
   discovery_stage: 3,

@@ -1,4 +1,5 @@
 import { cookies } from "next/headers";
+import { io } from "next/cache";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import {
@@ -24,6 +25,7 @@ export type WorkspaceSession =
  * 3) null (redirect to /auth)
  */
 export async function getCurrentWorkspaceSession(): Promise<WorkspaceSession | null> {
+  await io();
   const cookieStore = await cookies();
   const isDemoCookie = cookieStore.get(DEMO_COOKIE_NAME)?.value === "1";
 
