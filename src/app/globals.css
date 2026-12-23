@@ -1,26 +1,98 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --fp-ivory: #F5F1E8;
+  --fp-surface: #FFFFFF;
+  --fp-emerald: #123C35;
+  --fp-emerald-deep: #0B2622;
+  --fp-gold: #C6A15B;
+  --fp-gold-soft: #E8D7B2;
+  --fp-sky: #77C9E8;
+  --fp-muted: #4A5D59;
+  --fp-border: #DFD8C8;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-fp-ivory: var(--fp-ivory);
+  --color-fp-surface: var(--fp-surface);
+  --color-fp-emerald: var(--fp-emerald);
+  --color-fp-emerald-deep: var(--fp-emerald-deep);
+  --color-fp-gold: var(--fp-gold);
+  --color-fp-gold-soft: var(--fp-gold-soft);
+  --color-fp-sky: var(--fp-sky);
+  --color-fp-muted: var(--fp-muted);
+  --color-fp-border: var(--fp-border);
+  --font-brand: var(--font-brand), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-sans), system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-sans), system-ui, -apple-system, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--fp-ivory);
+  color: var(--fp-emerald-deep);
+  overflow-x: hidden;
+}
+
+/* Subtle GPU-only slow zoom for the hero artwork (zero layout reflow) */
+@keyframes fp-breathe {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.045) translate3d(0, -0.6%, 0);
+  }
+}
+
+/* Soft ambient warmth pulsing gently behind the rising sun */
+@keyframes fp-sun-glow {
+  0%,
+  100% {
+    opacity: 0.16;
+    transform: scale(0.96) translate3d(0, 0, 0);
+  }
+  50% {
+    opacity: 0.34;
+    transform: scale(1.06) translate3d(0, 0, 0);
+  }
+}
+
+/* Restrained radar halo for interactive visual markers */
+@keyframes fp-pin-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  75%,
+  100% {
+    transform: scale(2.15);
+    opacity: 0;
+  }
+}
+
+.animate-fp-breathe {
+  animation: fp-breathe 22s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.animate-fp-sun-glow {
+  animation: fp-sun-glow 7s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-fp-pin-ring {
+  animation: fp-pin-ring 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fp-breathe,
+  .animate-fp-sun-glow,
+  .animate-fp-pin-ring {
+    animation: none;
+    will-change: auto;
+  }
 }
