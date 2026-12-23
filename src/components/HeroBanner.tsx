@@ -210,57 +210,57 @@ export default function HeroBanner() {
   return (
     <header className="relative w-full">
       {/* ================================================================
-          MOBILE HERO (< lg): One seamless canvas, unified bottom copy block
+          MOBILE HERO (< lg): Full-bleed art, sky copy (right), bottom CTAs
           ================================================================ */}
       <section
         aria-label="FuturePath Hero"
-        className="relative flex min-h-[100svh] w-full flex-col justify-between overflow-hidden bg-fp-emerald-deep lg:hidden"
+        className="relative flex min-h-[100svh] w-full flex-col overflow-hidden bg-fp-emerald lg:hidden"
       >
-        {/* Continuous Artwork Layer — melts seamlessly into #0B2622 (zero hard border) */}
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-[68svh] min-h-[420px] overflow-hidden">
-          <div className="relative h-full w-full animate-fp-breathe">
+        {/* Full-bleed Artwork Background (absolute inset-0 so it NEVER collapses) */}
+        <div className="pointer-events-none absolute inset-0 overflow-hidden">
+          <div className="absolute inset-0 animate-fp-breathe">
             <Image
-              src="/hero-futurepath.jpg"
+              src="/hero-futurepath-mobile.jpg"
               alt="Teenager looking toward golden stairs and a future skyline"
               fill
               priority
               sizes="100vw"
-              className="object-cover object-[center_74%]"
+              className="object-cover object-bottom"
             />
           </div>
 
-          {/* Subtle rising-sun ambient warmth */}
+          {/* Soft ambient warmth gently pulsing behind the rising sun */}
           <div
             aria-hidden="true"
-            className="animate-fp-sun-glow absolute left-[58%] top-[52%] h-40 w-40 -translate-x-1/2 -translate-y-1/2 rounded-full"
+            className="animate-fp-sun-glow absolute left-[58%] top-[59%] h-44 w-44 -translate-x-1/2 -translate-y-1/2 rounded-full"
             style={{
               background:
-                "radial-gradient(circle, rgba(198,161,91,0.42) 0%, rgba(198,161,91,0.08) 50%, transparent 72%)",
+                "radial-gradient(circle, rgba(198,161,91,0.4) 0%, rgba(198,161,91,0.08) 50%, transparent 72%)",
             }}
           />
 
-          {/* Whisper-light top fade for wordmark legibility */}
+          {/* Whisper-light top sky scrim strictly for crisp Ivory text */}
           <div
             aria-hidden="true"
-            className="absolute inset-x-0 top-0 h-20"
+            className="absolute inset-x-0 top-0 h-[44%]"
             style={{
               background:
-                "linear-gradient(180deg, rgba(11,38,34,0.42) 0%, rgba(11,38,34,0) 100%)",
+                "linear-gradient(180deg, rgba(18,60,53,0.42) 0%, rgba(18,60,53,0.16) 62%, rgba(18,60,53,0) 100%)",
             }}
           />
 
-          {/* Silky seamless melt into #0B2622 — connects artwork and text as one piece */}
+          {/* Tight bottom scrim only behind the buttons (keeps stairs bright) */}
           <div
             aria-hidden="true"
-            className="absolute inset-x-0 bottom-0 h-[44%]"
+            className="absolute inset-x-0 bottom-0 h-[20%]"
             style={{
               background:
-                "linear-gradient(0deg, #0B2622 0%, rgba(11,38,34,0.88) 32%, rgba(11,38,34,0.38) 68%, rgba(11,38,34,0) 100%)",
+                "linear-gradient(0deg, rgba(11,38,34,0.72) 0%, rgba(11,38,34,0.28) 58%, rgba(11,38,34,0) 100%)",
             }}
           />
         </div>
 
-        {/* Ultra-minimal Top Bar (Brand wordmark + clean menu icon only) */}
+        {/* Minimal Top Bar */}
         <nav
           aria-label="Primary navigation"
           className="relative z-30 flex items-center justify-between px-6 pt-5"
@@ -293,7 +293,7 @@ export default function HeroBanner() {
 
         {/* Minimal Slide-down Navigation Drawer */}
         {menuOpen && (
-          <div className="absolute inset-x-0 top-16 z-40 border-y border-fp-ivory/15 bg-fp-emerald-deep/95 px-6 py-5 backdrop-blur-md">
+          <div className="absolute inset-x-0 top-16 z-40 border-y border-fp-ivory/15 bg-fp-emerald/95 px-6 py-5 backdrop-blur-md">
             <div className="flex flex-col gap-3.5 text-sm text-fp-ivory/90">
               <Link href="/discover" onClick={() => setMenuOpen(false)}>
                 Discover Yourself
@@ -312,39 +312,37 @@ export default function HeroBanner() {
           </div>
         )}
 
-        {/* Breathing spacer over the unobstructed upper artwork */}
-        <div className="min-h-[46svh] flex-1" aria-hidden="true" />
-
-        {/* ONE Unified Editorial Block (Headline + Copy + Buttons + Quiet Stage Links) */}
-        <div className="relative z-20 px-6 pb-8 pt-2">
-          <h1 className="font-display text-[32px] font-normal leading-[1.12] tracking-[-0.015em] text-fp-ivory">
+        {/* Headline & Subtitle in the right-offset sky pocket, resting right above the skyline */}
+        <div className="relative z-20 mt-[15svh] ml-auto w-full max-w-[295px] px-6 text-left">
+          <h1 className="font-display text-[36px] font-medium leading-[1.06] tracking-[-0.02em] text-fp-ivory [text-shadow:0_2px_14px_rgba(11,38,34,0.32)]">
             Enter Your
             <br />
             FuturePath
           </h1>
 
-          <p className="mt-2.5 max-w-[310px] text-[13px] font-light leading-[1.55] text-fp-ivory/75">
-            Discover what you are good at, map your skills honestly, and
-            simulate realistic paths for your future.
+          <p className="mt-2.5 text-[14px] font-light leading-[1.5] text-fp-ivory/90 text-justify [text-shadow:0_1px_10px_rgba(11,38,34,0.35)]">
+            Map your skills, test real choices, and explore realistic paths for
+            your future.
           </p>
+        </div>
 
-          {/* Sleek Editorial Buttons */}
-          <div className="mt-5 flex items-center gap-2.5">
-            <Link
-              href="/discover"
-              className="inline-flex items-center gap-2 border border-fp-gold/55 bg-fp-emerald/90 px-4 py-2.5 text-xs font-medium text-fp-ivory transition-colors hover:border-fp-gold hover:bg-fp-emerald"
-            >
-              <span className="h-1.5 w-1.5 rounded-full bg-fp-gold" />
-              <span>Start Discovery</span>
-            </Link>
-            <Link
-              href="/demo"
-              className="inline-flex items-center gap-2 border border-fp-ivory/22 bg-fp-emerald-deep/70 px-4 py-2.5 text-xs font-medium text-fp-ivory/90 transition-colors hover:border-fp-ivory/50 hover:text-fp-ivory"
-            >
-              <span className="h-1.5 w-1.5 rounded-full bg-fp-ivory/70" />
-              <span>Try Demo</span>
-            </Link>
-          </div>
+        {/* Open Center Stage — teenager, sun, skyline & stairs 100% unobstructed */}
+        <div className="flex-1" aria-hidden="true" />
+
+        {/* Balanced 50/50 Buttons anchored cleanly at the bottom dark edge */}
+        <div className="relative z-20 grid grid-cols-2 gap-3 px-6 pb-[max(1.75rem,env(safe-area-inset-bottom))]">
+          <Link
+            href="/discover"
+            className="inline-flex h-12 items-center justify-center rounded-xl bg-fp-gold px-4 text-[14px] font-semibold text-fp-emerald-deep transition-colors hover:bg-fp-gold-soft active:scale-[0.98]"
+          >
+            Start Discovery
+          </Link>
+          <Link
+            href="/demo"
+            className="inline-flex h-12 items-center justify-center rounded-xl border border-fp-ivory/50 bg-fp-emerald/60 px-4 text-[14px] font-medium text-fp-ivory transition-colors hover:border-fp-ivory/80 hover:bg-fp-emerald/80 active:scale-[0.98]"
+          >
+            Try Demo
+          </Link>
         </div>
       </section>
 
