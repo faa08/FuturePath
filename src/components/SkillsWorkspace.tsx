@@ -439,7 +439,7 @@ export default function SkillsWorkspace({
             <>
               <div className="space-y-5 lg:col-span-7">
               {/* Stacked Swipeable Card Deck */}
-              <div className="relative isolate pt-1 pb-7">
+              <div className="relative isolate pt-1 pb-8">
                 {insights.map((_, offset) => {
                   // Only render active card (0) + up to 2 peeking cards behind (1, 2)
                   if (offset > Math.min(2, insights.length - 1)) return null;
@@ -453,8 +453,8 @@ export default function SkillsWorkspace({
                   const stackTransform = isFront
                     ? `translate3d(${dragX}px, 0, 0) rotate(${dragX * 0.035}deg)`
                     : offset === 1
-                      ? "translate3d(0, 14px, 0) scale(0.95)"
-                      : "translate3d(0, 26px, 0) scale(0.9)";
+                      ? "translate3d(0, 11px, 0) scale(0.94)"
+                      : "translate3d(0, 21px, 0) scale(0.88)";
 
                   return (
                     <article
@@ -470,7 +470,7 @@ export default function SkillsWorkspace({
                       className={`${
                         isFront
                           ? "relative touch-pan-y select-none"
-                          : "pointer-events-none absolute inset-x-0 top-1"
+                          : "pointer-events-none absolute inset-x-0 top-1 bottom-8 origin-bottom overflow-hidden [&>*]:invisible"
                       } rounded-[28px] bg-fp-surface p-5 shadow-[0_10px_30px_rgba(18,60,53,0.09)] sm:p-6 ${
                         isDragging && isFront
                           ? "cursor-grabbing"
